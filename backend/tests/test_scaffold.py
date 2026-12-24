@@ -31,9 +31,16 @@ def test_health_and_world_endpoints() -> None:
     assert cat_resp.status_code == 200
     catalog = cat_resp.json()
     building_ids = {b["id"] for b in catalog["buildings"]}
+    prop_ids = set(catalog["props"].keys())
     assert len(building_ids) == 16
+    assert len(prop_ids) >= 30
+    for bld_spec in catalog["buildings"]:
+        assert bld_spec["footprint_radius"] > 0
+        assert len(bld_spec["props"]) >= 2
+        for prop in bld_spec["props"]:
+            assert prop["prop_id"] in prop_ids
     for planet in world_resp.json()["planets"].values():
-        assert len(planet["buildings"]) == 5
+        assert len(planet["buildings"]) == 7
         for bld in planet["buildings"]:
             assert bld["catalog_id"] in building_ids
 

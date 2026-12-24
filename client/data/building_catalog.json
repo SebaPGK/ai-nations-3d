@@ -1,10 +1,11 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "buildings": [
     {
       "id": "command_tower",
       "name": "Command Tower",
       "category": "governance",
+      "footprint_radius": 11.0,
       "cost_credits": 400,
       "cost_ore": 40,
       "cost_energy": 15,
@@ -12,12 +13,29 @@
       "effects": { "approval_bonus": 4, "max_active_policies": 1 },
       "description": "Planetary capitol and leader headquarters. Boosts civic legitimacy and unlocks additional concurrent decrees.",
       "godot_scene": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Buildings/SM_Bld_Corp_Control_Tower_01.tscn",
-      "fallback": { "size": [6.0, 10.0, 6.0], "color": "#5C7CFA" }
+      "fallback": { "size": [10.0, 14.0, 10.0], "color": "#5C7CFA" },
+      "anchors": {
+        "entry": [0.0, 0.0, 8.5],
+        "work": [0.0, 0.0, 6.2],
+        "podium": [-3.5, 0.0, 7.8]
+      },
+      "props": [
+        { "prop_id": "projection_table", "pos": [0.0, 0.0, 6.8], "rot_y": 0.0 },
+        { "prop_id": "monitor_a", "pos": [-2.8, 0.0, 6.4], "rot_y": 25.0 },
+        { "prop_id": "monitor_b", "pos": [2.8, 0.0, 6.4], "rot_y": -25.0 },
+        { "prop_id": "banner", "pos": [-5.2, 0.0, 5.5], "rot_y": 0.0 },
+        { "prop_id": "banner", "pos": [5.2, 0.0, 5.5], "rot_y": 0.0 },
+        { "prop_id": "street_light", "pos": [-6.5, 0.0, 7.2], "rot_y": 0.0 },
+        { "prop_id": "street_light", "pos": [6.5, 0.0, 7.2], "rot_y": 180.0 },
+        { "prop_id": "barrier", "pos": [-6.0, 0.0, 8.8], "rot_y": 0.0 },
+        { "prop_id": "barrier", "pos": [6.0, 0.0, 8.8], "rot_y": 0.0 }
+      ]
     },
     {
       "id": "comms_array",
       "name": "Deep-Space Comms Array",
       "category": "diplomacy",
+      "footprint_radius": 7.5,
       "cost_credits": 220,
       "cost_ore": 20,
       "cost_energy": 12,
@@ -25,12 +43,23 @@
       "effects": { "diplomacy_range": 1, "trade_bonus_pct": 10 },
       "description": "High-gain relay enabling interplanetary diplomacy, trade treaties, and system-wide broadcasts.",
       "godot_scene": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Buildings/SM_Bld_Corp_Comms_Tower_01.tscn",
-      "fallback": { "size": [3.5, 9.0, 3.5], "color": "#4DABF7" }
+      "fallback": { "size": [5.0, 14.0, 5.0], "color": "#4DABF7" },
+      "anchors": {
+        "entry": [0.0, 0.0, 5.5],
+        "work": [2.8, 0.0, 4.2]
+      },
+      "props": [
+        { "prop_id": "satellite", "pos": [-4.2, 0.0, 3.0], "rot_y": 35.0 },
+        { "prop_id": "monitor_a", "pos": [3.0, 0.0, 3.6], "rot_y": -30.0 },
+        { "prop_id": "battery_pack", "pos": [-3.2, 0.0, -3.0], "rot_y": 15.0 },
+        { "prop_id": "street_light", "pos": [4.6, 0.0, 4.6], "rot_y": 0.0 }
+      ]
     },
     {
       "id": "pod_hab_small",
       "name": "Compact Habitat Pod",
       "category": "housing",
+      "footprint_radius": 8.0,
       "cost_credits": 120,
       "cost_ore": 15,
       "cost_energy": 5,
@@ -38,12 +67,26 @@
       "effects": { "housing_capacity": 3, "energy_recovery_bonus": 5 },
       "description": "Pressurized residential pod housing 3 colonists for reliable energy recovery.",
       "godot_scene": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Buildings/SM_Bld_Pod_Hab_Small_01.tscn",
-      "fallback": { "size": [4.5, 3.5, 4.5], "color": "#E9ECEF" }
+      "fallback": { "size": [6.5, 4.5, 6.5], "color": "#E9ECEF" },
+      "anchors": {
+        "entry": [0.0, 0.0, 6.2],
+        "rest": [-3.2, 0.0, 5.2],
+        "social": [3.2, 0.0, 5.5]
+      },
+      "props": [
+        { "prop_id": "bench_seat", "pos": [-3.2, 0.0, 5.4], "rot_y": 0.0 },
+        { "prop_id": "table_small", "pos": [2.8, 0.0, 5.4], "rot_y": 0.0 },
+        { "prop_id": "chair", "pos": [3.9, 0.0, 5.4], "rot_y": -90.0 },
+        { "prop_id": "locker", "pos": [-4.8, 0.0, 4.2], "rot_y": 0.0 },
+        { "prop_id": "trash_bin", "pos": [4.8, 0.0, 4.8], "rot_y": 0.0 },
+        { "prop_id": "street_light", "pos": [-5.2, 0.0, 6.2], "rot_y": 0.0 }
+      ]
     },
     {
       "id": "pod_hab_large",
       "name": "Large Habitat Dome",
       "category": "housing",
+      "footprint_radius": 11.5,
       "cost_credits": 280,
       "cost_ore": 35,
       "cost_energy": 10,
@@ -51,12 +94,28 @@
       "effects": { "housing_capacity": 8, "approval_bonus": 3 },
       "description": "Spacious residential complex housing 8 colonists with higher comfort and civic morale.",
       "godot_scene": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Buildings/SM_Bld_Pod_Hab_Large_01.tscn",
-      "fallback": { "size": [7.0, 4.5, 7.0], "color": "#F8F9FA" }
+      "fallback": { "size": [11.0, 5.5, 7.5], "color": "#F8F9FA" },
+      "anchors": {
+        "entry": [0.0, 0.0, 7.5],
+        "rest": [-4.0, 0.0, 6.8],
+        "social": [4.5, 0.0, 6.8]
+      },
+      "props": [
+        { "prop_id": "sofa", "pos": [-4.2, 0.0, 6.4], "rot_y": 15.0 },
+        { "prop_id": "table_medium", "pos": [4.2, 0.0, 6.8], "rot_y": 0.0 },
+        { "prop_id": "chair", "pos": [3.0, 0.0, 6.8], "rot_y": 90.0 },
+        { "prop_id": "chair", "pos": [5.4, 0.0, 6.8], "rot_y": -90.0 },
+        { "prop_id": "vending_machine", "pos": [-7.2, 0.0, 5.4], "rot_y": 0.0 },
+        { "prop_id": "hydro_planter", "pos": [7.2, 0.0, 5.4], "rot_y": 0.0 },
+        { "prop_id": "street_light", "pos": [-8.2, 0.0, 7.2], "rot_y": 0.0 },
+        { "prop_id": "street_light", "pos": [8.2, 0.0, 7.2], "rot_y": 180.0 }
+      ]
     },
     {
       "id": "barracks",
       "name": "Corporate Barracks",
       "category": "housing",
+      "footprint_radius": 10.5,
       "cost_credits": 180,
       "cost_ore": 25,
       "cost_energy": 8,
@@ -64,12 +123,25 @@
       "effects": { "housing_capacity": 10, "approval_bonus": -2 },
       "description": "Cheap high-density quarters for 10 workers; solves housing shortages quickly at a small morale cost.",
       "godot_scene": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Buildings/SM_Bld_Corp_Barracks_01.tscn",
-      "fallback": { "size": [6.5, 4.0, 5.0], "color": "#868E96" }
+      "fallback": { "size": [9.5, 5.0, 7.0], "color": "#868E96" },
+      "anchors": {
+        "entry": [0.0, 0.0, 7.2],
+        "rest": [-3.5, 0.0, 6.2]
+      },
+      "props": [
+        { "prop_id": "bed_single", "pos": [-4.5, 0.0, 6.2], "rot_y": 0.0 },
+        { "prop_id": "locker", "pos": [-6.2, 0.0, 5.6], "rot_y": 0.0 },
+        { "prop_id": "locker", "pos": [-7.4, 0.0, 5.6], "rot_y": 0.0 },
+        { "prop_id": "bench_seat", "pos": [3.8, 0.0, 6.5], "rot_y": 0.0 },
+        { "prop_id": "crate_a", "pos": [6.5, 0.0, 5.4], "rot_y": 20.0 },
+        { "prop_id": "barrier", "pos": [0.0, 0.0, 8.8], "rot_y": 0.0 }
+      ]
     },
     {
       "id": "hydro_silo",
       "name": "Hydroponics Bio-Silo",
       "category": "food",
+      "footprint_radius": 8.5,
       "cost_credits": 160,
       "cost_ore": 15,
       "cost_energy": 8,
@@ -77,12 +149,26 @@
       "effects": { "food_per_day": 15 },
       "description": "Closed-loop vertical farm generating +15 food units per day to prevent colony famine.",
       "godot_scene": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Buildings/SM_Bld_Pod_Silo_01.tscn",
-      "fallback": { "size": [4.5, 6.0, 4.5], "color": "#40C057" }
+      "fallback": { "size": [6.0, 8.0, 6.0], "color": "#40C057" },
+      "anchors": {
+        "entry": [0.0, 0.0, 6.5],
+        "work": [-3.0, 0.0, 5.2]
+      },
+      "props": [
+        { "prop_id": "hydro_planter", "pos": [-3.4, 0.0, 5.2], "rot_y": 0.0 },
+        { "prop_id": "hydro_plant", "pos": [-3.4, 0.7, 5.2], "rot_y": 0.0 },
+        { "prop_id": "hydro_planter", "pos": [3.4, 0.0, 5.2], "rot_y": 0.0 },
+        { "prop_id": "hydro_plant", "pos": [3.4, 0.7, 5.2], "rot_y": 45.0 },
+        { "prop_id": "crate_a", "pos": [-5.2, 0.0, 3.8], "rot_y": 15.0 },
+        { "prop_id": "solar_panel", "pos": [5.5, 0.0, -3.5], "rot_y": -30.0 },
+        { "prop_id": "street_light", "pos": [5.5, 0.0, 5.8], "rot_y": 0.0 }
+      ]
     },
     {
       "id": "water_tank",
       "name": "Water & Ice Purifier",
       "category": "food",
+      "footprint_radius": 7.5,
       "cost_credits": 140,
       "cost_ore": 18,
       "cost_energy": 6,
@@ -90,12 +176,23 @@
       "effects": { "food_per_day": 8, "ice_processing_bonus": 1 },
       "description": "Purifies local water and Selene Ice Moon shipments to stabilize colony food supply.",
       "godot_scene": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Buildings/SM_Bld_Watertank_01.tscn",
-      "fallback": { "size": [4.0, 5.5, 4.0], "color": "#22B8CF" }
+      "fallback": { "size": [5.5, 7.0, 5.5], "color": "#22B8CF" },
+      "anchors": {
+        "entry": [0.0, 0.0, 5.5],
+        "work": [2.8, 0.0, 4.5]
+      },
+      "props": [
+        { "prop_id": "barrel", "pos": [-3.6, 0.0, 4.0], "rot_y": 0.0 },
+        { "prop_id": "barrel", "pos": [-4.4, 0.0, 3.2], "rot_y": 30.0 },
+        { "prop_id": "power_gen_small", "pos": [4.0, 0.0, 3.5], "rot_y": -20.0 },
+        { "prop_id": "crate_b", "pos": [2.5, 0.0, 5.2], "rot_y": 10.0 }
+      ]
     },
     {
       "id": "generator",
       "name": "Fusion Generator",
       "category": "energy",
+      "footprint_radius": 9.0,
       "cost_credits": 240,
       "cost_ore": 30,
       "cost_energy": 0,
@@ -103,12 +200,25 @@
       "effects": { "energy_per_day": 25 },
       "description": "Heavy power plant outputting +25 energy per day to sustain industry and life support.",
       "godot_scene": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Buildings/SM_Bld_Corp_Generator_01.tscn",
-      "fallback": { "size": [5.5, 4.5, 5.5], "color": "#FAB005" }
+      "fallback": { "size": [7.0, 7.5, 7.0], "color": "#FAB005" },
+      "anchors": {
+        "entry": [0.0, 0.0, 7.0],
+        "work": [4.2, 0.0, 5.5]
+      },
+      "props": [
+        { "prop_id": "solar_panel", "pos": [-5.8, 0.0, 4.0], "rot_y": 25.0 },
+        { "prop_id": "solar_panel", "pos": [-5.8, 0.0, -2.0], "rot_y": 25.0 },
+        { "prop_id": "battery_pack", "pos": [4.8, 0.0, 4.2], "rot_y": -15.0 },
+        { "prop_id": "power_charger", "pos": [5.5, 0.0, 1.5], "rot_y": -90.0 },
+        { "prop_id": "barrier", "pos": [0.0, 0.0, 7.6], "rot_y": 0.0 },
+        { "prop_id": "street_light", "pos": [6.0, 0.0, 6.2], "rot_y": 0.0 }
+      ]
     },
     {
       "id": "wind_turbine",
       "name": "Atmospheric Windmill",
       "category": "energy",
+      "footprint_radius": 6.5,
       "cost_credits": 110,
       "cost_ore": 12,
       "cost_energy": 0,
@@ -116,12 +226,21 @@
       "effects": { "energy_per_day": 10 },
       "description": "Low-cost renewable turbine adding +10 energy per day with zero fuel upkeep.",
       "godot_scene": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Buildings/SM_Bld_WindMill_01.tscn",
-      "fallback": { "size": [3.0, 9.0, 3.0], "color": "#FFD43B" }
+      "fallback": { "size": [4.0, 11.0, 4.0], "color": "#FFD43B" },
+      "anchors": {
+        "entry": [0.0, 0.0, 4.5],
+        "work": [2.5, 0.0, 3.8]
+      },
+      "props": [
+        { "prop_id": "battery_pack", "pos": [2.8, 0.0, 3.0], "rot_y": 0.0 },
+        { "prop_id": "solar_panel", "pos": [-3.5, 0.0, 2.5], "rot_y": 20.0 }
+      ]
     },
     {
       "id": "ore_refinery",
       "name": "Ore Refinery",
       "category": "industry",
+      "footprint_radius": 11.5,
       "cost_credits": 250,
       "cost_ore": 20,
       "cost_energy": 14,
@@ -129,12 +248,25 @@
       "effects": { "ore_per_day": 18, "job_slots": 4 },
       "description": "Industrial smelter yielding +18 refined ore per day and funding higher wages.",
       "godot_scene": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Buildings/SM_Bld_Scav_Refinery_01.tscn",
-      "fallback": { "size": [7.0, 6.0, 6.0], "color": "#FD7E14" }
+      "fallback": { "size": [10.0, 8.0, 8.0], "color": "#FD7E14" },
+      "anchors": {
+        "entry": [0.0, 0.0, 8.0],
+        "work": [-4.5, 0.0, 6.5]
+      },
+      "props": [
+        { "prop_id": "drill", "pos": [-6.2, 0.0, 5.2], "rot_y": 25.0 },
+        { "prop_id": "container", "pos": [6.8, 0.0, 4.8], "rot_y": -15.0 },
+        { "prop_id": "crate_a", "pos": [4.2, 0.0, 7.2], "rot_y": 0.0 },
+        { "prop_id": "barrel", "pos": [-3.5, 0.0, 7.2], "rot_y": 0.0 },
+        { "prop_id": "power_gen_small", "pos": [-7.0, 0.0, -2.5], "rot_y": 0.0 },
+        { "prop_id": "street_light", "pos": [7.5, 0.0, 7.5], "rot_y": 0.0 }
+      ]
     },
     {
       "id": "research_lab",
       "name": "Exo-Research Pod",
       "category": "science",
+      "footprint_radius": 9.5,
       "cost_credits": 300,
       "cost_ore": 25,
       "cost_energy": 15,
@@ -142,12 +274,25 @@
       "effects": { "science_per_day": 10, "efficiency_bonus_pct": 10 },
       "description": "Boosts colony production efficiency and analyzes moon expeditions and alien artifacts.",
       "godot_scene": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Buildings/SM_Bld_Pod_Research_01.tscn",
-      "fallback": { "size": [5.5, 4.5, 5.5], "color": "#7950F2" }
+      "fallback": { "size": [7.5, 5.5, 7.5], "color": "#7950F2" },
+      "anchors": {
+        "entry": [0.0, 0.0, 6.8],
+        "work": [0.0, 0.0, 5.5]
+      },
+      "props": [
+        { "prop_id": "projection_table", "pos": [0.0, 0.0, 5.8], "rot_y": 0.0 },
+        { "prop_id": "scanner", "pos": [-4.2, 0.0, 5.2], "rot_y": 20.0 },
+        { "prop_id": "monitor_b", "pos": [4.0, 0.0, 5.2], "rot_y": -20.0 },
+        { "prop_id": "antenna", "pos": [-5.2, 0.0, -3.5], "rot_y": 0.0 },
+        { "prop_id": "drone", "pos": [3.2, 2.4, 3.8], "rot_y": -45.0 },
+        { "prop_id": "street_light", "pos": [5.8, 0.0, 6.2], "rot_y": 0.0 }
+      ]
     },
     {
       "id": "market_vendor",
       "name": "Colony Market Stall",
       "category": "social",
+      "footprint_radius": 6.5,
       "cost_credits": 100,
       "cost_ore": 10,
       "cost_energy": 4,
@@ -155,12 +300,25 @@
       "effects": { "social_bonus": 8, "food_price_discount": 1 },
       "description": "Local trade stall lowering food friction and sparking daily citizen chatter.",
       "godot_scene": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Buildings/SM_Bld_Vendor_01.tscn",
-      "fallback": { "size": [4.0, 3.0, 3.5], "color": "#F06595" }
+      "fallback": { "size": [5.0, 3.5, 4.5], "color": "#F06595" },
+      "anchors": {
+        "entry": [0.0, 0.0, 4.5],
+        "social": [2.8, 0.0, 4.0]
+      },
+      "props": [
+        { "prop_id": "canopy", "pos": [0.0, 0.0, 3.2], "rot_y": 0.0 },
+        { "prop_id": "table_small", "pos": [3.2, 0.0, 3.5], "rot_y": 0.0 },
+        { "prop_id": "chair", "pos": [4.3, 0.0, 3.5], "rot_y": -90.0 },
+        { "prop_id": "crate_a", "pos": [-3.4, 0.0, 2.8], "rot_y": 15.0 },
+        { "prop_id": "sign", "pos": [-3.6, 0.0, 4.4], "rot_y": 20.0 },
+        { "prop_id": "trash_bin", "pos": [4.2, 0.0, 2.0], "rot_y": 0.0 }
+      ]
     },
     {
       "id": "cantina_hub",
       "name": "Social Hub Cantina",
       "category": "social",
+      "footprint_radius": 10.5,
       "cost_credits": 200,
       "cost_ore": 20,
       "cost_energy": 8,
@@ -168,12 +326,30 @@
       "effects": { "social_bonus": 20, "approval_bonus": 5 },
       "description": "Primary community gathering dome where colonists socialize, spread news, and recover morale.",
       "godot_scene": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Buildings/SM_Bld_Pod_Hub_01.tscn",
-      "fallback": { "size": [6.5, 4.5, 6.5], "color": "#E64980" }
+      "fallback": { "size": [9.0, 5.5, 9.0], "color": "#E64980" },
+      "anchors": {
+        "entry": [0.0, 0.0, 7.5],
+        "social": [-4.5, 0.0, 7.2],
+        "gossip": [4.5, 0.0, 7.2]
+      },
+      "props": [
+        { "prop_id": "table_large", "pos": [-4.8, 0.0, 7.0], "rot_y": 0.0 },
+        { "prop_id": "bench_seat", "pos": [-4.8, 0.0, 8.4], "rot_y": 180.0 },
+        { "prop_id": "bench_seat", "pos": [-4.8, 0.0, 5.6], "rot_y": 0.0 },
+        { "prop_id": "table_medium", "pos": [4.8, 0.0, 7.0], "rot_y": 0.0 },
+        { "prop_id": "chair", "pos": [3.5, 0.0, 7.0], "rot_y": 90.0 },
+        { "prop_id": "chair", "pos": [6.1, 0.0, 7.0], "rot_y": -90.0 },
+        { "prop_id": "vending_machine", "pos": [-7.4, 0.0, 4.5], "rot_y": 45.0 },
+        { "prop_id": "billboard", "pos": [7.6, 0.0, 4.5], "rot_y": -30.0 },
+        { "prop_id": "street_light", "pos": [-7.8, 0.0, 8.2], "rot_y": 0.0 },
+        { "prop_id": "street_light", "pos": [7.8, 0.0, 8.2], "rot_y": 180.0 }
+      ]
     },
     {
       "id": "landing_pad",
       "name": "Shuttle Landing Pad",
       "category": "spaceport",
+      "footprint_radius": 18.0,
       "cost_credits": 320,
       "cost_ore": 40,
       "cost_energy": 12,
@@ -181,12 +357,25 @@
       "effects": { "enables_moon_expeditions": 1, "enables_migration": 1 },
       "description": "Supports orbital dropships for interplanetary trade, citizen migration, and scouting nearby moons.",
       "godot_scene": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Buildings/SM_Bld_Corp_LandingPad_01.tscn",
-      "fallback": { "size": [8.0, 1.5, 8.0], "color": "#339AF0" }
+      "fallback": { "size": [18.0, 2.5, 18.0], "color": "#339AF0" },
+      "anchors": {
+        "entry": [-13.0, 0.0, 12.0],
+        "dock": [0.0, 2.6, 0.0]
+      },
+      "props": [
+        { "prop_id": "container", "pos": [-14.0, 0.0, 8.0], "rot_y": 0.0 },
+        { "prop_id": "crate_b", "pos": [-14.0, 0.0, 12.5], "rot_y": 25.0 },
+        { "prop_id": "battery_pack", "pos": [-11.0, 0.0, 13.5], "rot_y": 0.0 },
+        { "prop_id": "sign", "pos": [-9.5, 0.0, 14.5], "rot_y": 0.0 },
+        { "prop_id": "street_light", "pos": [-15.0, 0.0, 15.0], "rot_y": 0.0 },
+        { "prop_id": "street_light", "pos": [15.0, 0.0, 15.0], "rot_y": 180.0 }
+      ]
     },
     {
       "id": "launch_pad",
       "name": "Deep-Space Launchpad",
       "category": "spaceport",
+      "footprint_radius": 16.0,
       "cost_credits": 480,
       "cost_ore": 60,
       "cost_energy": 20,
@@ -194,12 +383,25 @@
       "effects": { "moon_mining_capacity": 2, "heavy_expeditions": 1 },
       "description": "Heavy rocket gantry enabling full moon colonization and automated off-world mining fleets.",
       "godot_scene": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Buildings/SM_Bld_LaunchPad_01.tscn",
-      "fallback": { "size": [9.0, 8.0, 9.0], "color": "#1C7ED6" }
+      "fallback": { "size": [14.0, 12.0, 14.0], "color": "#1C7ED6" },
+      "anchors": {
+        "entry": [0.0, 0.0, 12.0],
+        "launch": [0.0, 1.5, 0.0]
+      },
+      "props": [
+        { "prop_id": "container", "pos": [-11.5, 0.0, 8.0], "rot_y": 20.0 },
+        { "prop_id": "power_gen_small", "pos": [11.5, 0.0, 7.0], "rot_y": -20.0 },
+        { "prop_id": "barrier", "pos": [-5.0, 0.0, 12.5], "rot_y": 0.0 },
+        { "prop_id": "barrier", "pos": [5.0, 0.0, 12.5], "rot_y": 0.0 },
+        { "prop_id": "street_light", "pos": [-11.5, 0.0, 12.0], "rot_y": 0.0 },
+        { "prop_id": "street_light", "pos": [11.5, 0.0, 12.0], "rot_y": 180.0 }
+      ]
     },
     {
       "id": "defense_turret",
       "name": "Planetary Defense Turret",
       "category": "defense",
+      "footprint_radius": 7.5,
       "cost_credits": 260,
       "cost_ore": 35,
       "cost_energy": 12,
@@ -207,9 +409,57 @@
       "effects": { "defense_rating": 15, "diplomatic_tension": 5 },
       "description": "Orbital deterrence battery protecting colony assets; may alarm neighboring AI leaders.",
       "godot_scene": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/Vehicles/SM_Veh_Turret_Large_01.tscn",
-      "fallback": { "size": [4.0, 4.5, 4.0], "color": "#FA5252" }
+      "fallback": { "size": [5.5, 6.0, 5.5], "color": "#FA5252" },
+      "anchors": {
+        "entry": [0.0, 0.0, 5.5],
+        "work": [3.0, 0.0, 4.2]
+      },
+      "props": [
+        { "prop_id": "barrier", "pos": [-4.0, 0.0, 4.8], "rot_y": 25.0 },
+        { "prop_id": "barrier", "pos": [4.0, 0.0, 4.8], "rot_y": -25.0 },
+        { "prop_id": "power_charger", "pos": [-4.5, 0.0, 1.5], "rot_y": 90.0 },
+        { "prop_id": "scanner", "pos": [4.5, 0.0, 1.5], "rot_y": -90.0 },
+        { "prop_id": "crate_b", "pos": [3.2, 0.0, -3.5], "rot_y": 10.0 }
+      ]
     }
   ],
+  "props": {
+    "bed_single": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Bed_Single_01.tscn",
+    "bed_double": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Bed_Double_01.tscn",
+    "sofa": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Sofa_01.tscn",
+    "locker": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Locker_01.tscn",
+    "bench_seat": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Bench_Seat_01.tscn",
+    "chair": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Chair_01.tscn",
+    "table_small": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Table_Small_01.tscn",
+    "table_medium": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Table_Medium_01.tscn",
+    "table_large": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Table_Large_01.tscn",
+    "trash_bin": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_TrashBin_01.tscn",
+    "projection_table": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Projection_Table_01.tscn",
+    "monitor_a": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Monitor_01.tscn",
+    "monitor_b": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Monitor_04.tscn",
+    "scanner": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Scanner_01.tscn",
+    "antenna": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Antenna_01.tscn",
+    "satellite": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Satellite_01.tscn",
+    "drone": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Drone_01.tscn",
+    "battery_pack": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_BatteryPack_01.tscn",
+    "power_charger": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_PowerCellCharger_01.tscn",
+    "hydro_planter": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Hydroponic_Planter_01.tscn",
+    "hydro_plant": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Hydroponic_Plant_01.tscn",
+    "vending_machine": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Vending_Machine_01.tscn",
+    "canopy": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Canopy_Preset_01.tscn",
+    "solar_panel": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_SolarPanel_01.tscn",
+    "power_gen_small": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_PowerGenerator_01.tscn",
+    "container": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Container_01.tscn",
+    "crate_a": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Crate_01.tscn",
+    "crate_b": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Crate_04.tscn",
+    "drill": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Drill_01.tscn",
+    "barrel": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Scav_Barrel_01.tscn",
+    "banner": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/Signs/SM_Prop_Banner_01_A.tscn",
+    "billboard": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/Signs/SM_Prop_Billboard_01.tscn",
+    "sign": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/Signs/SM_Prop_Sign_01.tscn",
+    "street_light": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Buildings/SM_Bld_Light_01.tscn",
+    "barrier": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Buildings/SM_Bld_Platform_Barrier_Long_01.tscn"
+  },
   "vehicles": {
     "dropship": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/Vehicles/SM_Veh_DropShip_01.tscn",
     "rocket": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/Vehicles/SM_Veh_Rocket_01.tscn",
@@ -231,12 +481,23 @@
   ],
   "environment": {
     "ground_tile": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Environments/SM_Env_Ground_01.tscn",
+    "cliff_large": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Environments/SM_Env_Cliff_Curved_Large_01.tscn",
+    "rock_large_a": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Environments/SM_Env_Rock_Large_01.tscn",
+    "rock_large_b": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Environments/SM_Env_Rock_Large_02.tscn",
+    "rock_spike": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Environments/SM_Env_Rock_Spike_01.tscn",
+    "rock_small": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Environments/SM_Env_Rock_01.tscn",
+    "cloud_ring_a": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Environments/SM_Env_CloudRing_01.tscn",
+    "cloud_ring_b": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Environments/SM_Env_CloudRing_02.tscn",
+    "floating_rocks_a": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Environments/SM_Env_Floating_Rocks_01.tscn",
+    "floating_rocks_b": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Environments/SM_Env_Floating_Rocks_02.tscn",
     "asteroid_a": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Environments/SM_Env_Asteroid_01.tscn",
     "asteroid_b": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Environments/SM_Env_Asteroid_02.tscn",
     "crystal": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Environments/SM_Env_Floating_Crystal_01.tscn",
     "crater": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Environments/SM_Env_Detail_Crater_01.tscn",
     "plant_bulb": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Environments/SM_Env_Plant_Bulb_01.tscn",
     "plant_fern": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Environments/SM_Env_Plant_Fern_01.tscn",
+    "plant_cactus": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Environments/SM_Env_Plant_Cactus_01.tscn",
+    "plant_coral": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Environments/SM_Env_Plant_Coral_01.tscn",
     "alien_ruin": "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Environments/SM_Env_Artifact_AlienRuin_01.tscn"
   }
 }

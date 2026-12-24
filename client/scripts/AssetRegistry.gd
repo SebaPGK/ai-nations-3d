@@ -36,6 +36,17 @@ func get_building_ids() -> Array[String]:
 	return ids
 
 
+func get_building_spec(building_id: String) -> Dictionary:
+	return _buildings_by_id.get(building_id, {})
+
+
+func spawn_blueprint(building_id: String, status: String = "operational") -> StructureBlueprint:
+	var bp := StructureBlueprint.new()
+	bp.name = "bp_" + building_id
+	bp.setup(self, building_id, status)
+	return bp
+
+
 func spawn_building(building_id: String) -> Node3D:
 	var spec: Dictionary = _buildings_by_id.get(building_id, {})
 	var scene_path: String = str(spec.get("godot_scene", ""))
@@ -44,6 +55,15 @@ func spawn_building(building_id: String) -> Node3D:
 		inst.name = building_id
 		return inst
 	return _make_fallback_box(building_id, spec.get("fallback", {}))
+
+
+func spawn_prop(prop_id: String) -> Node3D:
+	var props: Dictionary = _catalog.get("props", {})
+	var inst: Node3D = _try_instantiate(str(props.get(prop_id, "")))
+	if inst != null:
+		inst.name = prop_id
+		return inst
+	return _make_fallback_box(prop_id, {"size": [1.0, 1.0, 1.0], "color": "#ADB5BD"})
 
 
 func spawn_vehicle(vehicle_id: String) -> Node3D:

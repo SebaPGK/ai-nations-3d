@@ -12,10 +12,18 @@ class FallbackVisual(BaseModel):
     color: str = "#88AACC"
 
 
+class PropPlacement(BaseModel):
+    prop_id: str
+    pos: tuple[float, float, float] = (0.0, 0.0, 0.0)
+    rot_y: float = 0.0
+    scale: float = 1.0
+
+
 class BuildingSpec(BaseModel):
     id: str
     name: str
     category: str
+    footprint_radius: float = Field(default=8.0, gt=0.0)
     cost_credits: int = Field(ge=0)
     cost_ore: int = Field(ge=0)
     cost_energy: int = Field(ge=0)
@@ -24,11 +32,14 @@ class BuildingSpec(BaseModel):
     description: str
     godot_scene: str
     fallback: FallbackVisual = Field(default_factory=FallbackVisual)
+    anchors: dict[str, tuple[float, float, float]] = Field(default_factory=dict)
+    props: list[PropPlacement] = Field(default_factory=list)
 
 
 class AssetCatalog(BaseModel):
     version: str
     buildings: list[BuildingSpec]
+    props: dict[str, str] = Field(default_factory=dict)
     vehicles: dict[str, str] = Field(default_factory=dict)
     leaders: dict[str, str] = Field(default_factory=dict)
     citizens: list[str] = Field(default_factory=list)
@@ -43,7 +54,7 @@ class AssetCatalog(BaseModel):
         for b in self.buildings:
             effects_str = ", ".join(f"{k}={v:+d}" for k, v in b.effects.items())
             lines.append(
-                f"- `{b.id}` ({b.name}, {b.category}): "
+                f"- `{b.id}` ({b.name}, {b.category}, radius={b.footprint_radius:.0f}m): "
                 f"cost={b.cost_credits}cr/{b.cost_ore}ore/{b.cost_energy}en, "
                 f"time={b.build_hours}h | {effects_str} — {b.description}"
             )
@@ -51,7 +62,6 @@ class AssetCatalog(BaseModel):
 
 
 def _default_catalog_path() -> Path:
-    # backend/app/engine/catalog.py -> repo root -> client/data/building_catalog.json
     repo_root = Path(__file__).resolve().parents[3]
     return repo_root / "client" / "data" / "building_catalog.json"
 

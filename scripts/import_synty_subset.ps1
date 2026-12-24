@@ -1,6 +1,7 @@
 <#
 .SYNOPSIS
-    Copies ONLY the curated Synty POLYGON Sci-Fi Worlds Godot prefabs and their
+    Copies ONLY the curated Synty POLYGON Sci-Fi Worlds Godot prefabs (buildings,
+    furniture/props, vehicles, characters, biome terrain & orbital rings) and their
     transitive res://Assets/Synty/... dependencies into client/Assets/Synty/
     (which is gitignored to respect Synty's commercial asset license).
 #>
@@ -30,6 +31,43 @@ $curatedResPaths = @(
     "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Buildings/SM_Bld_LaunchPad_01.tscn",
     "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/Vehicles/SM_Veh_Turret_Large_01.tscn",
 
+    # --- 32 Furniture, Tech, Utility & Dressing Props for Furnished Blueprints ---
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Bed_Single_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Bed_Double_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Sofa_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Locker_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Bench_Seat_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Chair_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Table_Small_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Table_Medium_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Table_Large_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_TrashBin_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Projection_Table_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Monitor_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Monitor_04.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Scanner_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Antenna_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Satellite_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Drone_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_BatteryPack_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_PowerCellCharger_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Hydroponic_Planter_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Hydroponic_Plant_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Vending_Machine_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Canopy_Preset_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_SolarPanel_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_PowerGenerator_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Container_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Crate_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Crate_04.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Drill_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/SM_Prop_Scav_Barrel_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/Signs/SM_Prop_Banner_01_A.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/Signs/SM_Prop_Billboard_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/Signs/SM_Prop_Sign_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Buildings/SM_Bld_Light_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Buildings/SM_Bld_Platform_Barrier_Long_01.tscn",
+
     # --- 4 Spaceships & Rovers ---
     "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/Vehicles/SM_Veh_DropShip_01.tscn",
     "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Props/Vehicles/SM_Veh_Rocket_01.tscn",
@@ -47,14 +85,25 @@ $curatedResPaths = @(
     "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Characters/SM_Chr_ScifiWorlds_SpaceSuit_Male_01.tscn",
     "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Characters/SM_Chr_ScifiWorlds_Strider_Male_01.tscn",
 
-    # --- 8 Planetary / Moon Environment Props ---
+    # --- 18 Planetary, Moon, Orbital Ring & Biome Terrain Assets ---
     "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Environments/SM_Env_Ground_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Environments/SM_Env_Cliff_Curved_Large_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Environments/SM_Env_Rock_Large_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Environments/SM_Env_Rock_Large_02.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Environments/SM_Env_Rock_Spike_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Environments/SM_Env_Rock_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Environments/SM_Env_CloudRing_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Environments/SM_Env_CloudRing_02.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Environments/SM_Env_Floating_Rocks_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Environments/SM_Env_Floating_Rocks_02.tscn",
     "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Environments/SM_Env_Asteroid_01.tscn",
     "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Environments/SM_Env_Asteroid_02.tscn",
     "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Environments/SM_Env_Floating_Crystal_01.tscn",
     "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Environments/SM_Env_Detail_Crater_01.tscn",
     "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Environments/SM_Env_Plant_Bulb_01.tscn",
     "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Environments/SM_Env_Plant_Fern_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Environments/SM_Env_Plant_Cactus_01.tscn",
+    "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Environments/SM_Env_Plant_Coral_01.tscn",
     "res://Assets/Synty/PolygonSciFiWorlds/Prefabs/Environments/SM_Env_Artifact_AlienRuin_01.tscn",
     "res://Assets/Synty/PolygonSciFiWorlds/Materials/Plants/Plants_Basic_Blue_01_mat.tres"
 )

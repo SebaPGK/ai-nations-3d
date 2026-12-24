@@ -23,11 +23,13 @@ CITIZEN_ARCHETYPES: list[tuple[str, str]] = [
 
 def _starter_buildings(planet_id: str) -> list[BuildingInstance]:
     layout = [
-        ("command_tower", Vec3(x=0.0, y=0.0, z=-12.0), 0.0),
-        ("pod_hab_large", Vec3(x=-14.0, y=0.0, z=-2.0), 35.0),
-        ("hydro_silo", Vec3(x=14.0, y=0.0, z=-4.0), -20.0),
-        ("generator", Vec3(x=-12.0, y=0.0, z=12.0), 90.0),
-        ("landing_pad", Vec3(x=14.0, y=0.0, z=12.0), 0.0),
+        ("command_tower", Vec3(x=0.0, y=0.0, z=-34.0), 0.0, "operational"),
+        ("pod_hab_large", Vec3(x=-34.0, y=0.0, z=-12.0), 25.0, "operational"),
+        ("hydro_silo", Vec3(x=32.0, y=0.0, z=-10.0), -15.0, "operational"),
+        ("cantina_hub", Vec3(x=0.0, y=0.0, z=4.0), 0.0, "operational"),
+        ("generator", Vec3(x=-24.0, y=0.0, z=24.0), 90.0, "operational"),
+        ("landing_pad", Vec3(x=36.0, y=0.0, z=30.0), 0.0, "operational"),
+        ("research_lab", Vec3(x=-24.0, y=0.0, z=-36.0), 15.0, "planned"),
     ]
     return [
         BuildingInstance(
@@ -36,9 +38,9 @@ def _starter_buildings(planet_id: str) -> list[BuildingInstance]:
             planet_id=planet_id,
             position=pos,
             rotation_y_deg=rot,
-            status="operational",
+            status=status,
         )
-        for cat_id, pos, rot in layout
+        for cat_id, pos, rot, status in layout
     ]
 
 
