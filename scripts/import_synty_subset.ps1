@@ -166,6 +166,21 @@ while ($queue.Count -gt 0) {
             }
         }
     }
+
+    # Preserve Godot 4 .uid and .import sidecars so all uid:// references & 3D texture settings stay valid
+    foreach ($sidecar in @(".uid", ".import")) {
+        $srcSide = $srcFile + $sidecar
+        if (Test-Path $srcSide) {
+            $dstSide = $dstFile + $sidecar
+            $sideText = Get-Content -Path $srcSide -Raw -ErrorAction SilentlyContinue
+            if ($sideText) {
+                $sideNorm = $sideText -replace '(?i)res://assets/synty/', 'res://Assets/Synty/'
+                [System.IO.File]::WriteAllText($dstSide, $sideNorm, (New-Object System.Text.UTF8Encoding($false)))
+            } else {
+                Copy-Item -Path $srcSide -Destination $dstSide -Force
+            }
+        }
+    }
     $copied++
 }
 
