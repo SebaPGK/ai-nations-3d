@@ -1,0 +1,55 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/ColonyShowcase.gd" id="1_show"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_colony"]
+sky_top_color = Color(0.14, 0.24, 0.44, 1)
+sky_horizon_color = Color(0.58, 0.42, 0.36, 1)
+ground_bottom_color = Color(0.18, 0.14, 0.14, 1)
+ground_horizon_color = Color(0.45, 0.34, 0.3, 1)
+
+[sub_resource type="Sky" id="Sky_colony"]
+sky_material = SubResource("SkyMat_colony")
+
+[sub_resource type="Environment" id="Env_colony"]
+background_mode = 2
+sky = SubResource("Sky_colony")
+ambient_light_source = 3
+ambient_light_energy = 0.85
+
+[sub_resource type="PlaneMesh" id="Ground_plane"]
+size = Vector2(240, 240)
+
+[sub_resource type="StandardMaterial3D" id="Ground_mat"]
+albedo_color = Color(0.36, 0.29, 0.25, 1)
+roughness = 0.92
+
+[node name="ColonyShowcase" type="Node3D"]
+script = ExtResource("1_show")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_colony")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.82, -0.40, 0.41, 0.0, 0.72, 0.69, -0.57, -0.57, 0.59, 0, 30, 30)
+light_energy = 1.45
+shadow_enabled = true
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+mesh = SubResource("Ground_plane")
+surface_material_override/0 = SubResource("Ground_mat")
+
+[node name="ColonyRoot" type="Node3D" parent="."]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.95, -0.18, 0.25, 0.0, 0.81, 0.59, -0.31, -0.56, 0.77, 26, 48, 72)
+fov = 52.0
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="TitleLabel" type="Label" parent="HUD"]
+offset_left = 16.0
+offset_top = 14.0
+offset_right = 800.0
+offset_bottom = 50.0
+text = "Loading Colony Showcase..."

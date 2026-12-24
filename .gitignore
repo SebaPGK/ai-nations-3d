@@ -1,0 +1,38 @@
+# Secrets & environment
+.env
+.env.local
+.env.*.local
+
+# Paid third-party 3D assets (Synty POLYGON - never commit to public repo!)
+client/assets/synty/
+client/Assets/Synty/
+
+# Godot 4 cache & exports
+client/.godot/
+client/export_presets.cfg
+client/builds/
+client/frames/
+*.import.tmp
+
+# Python
+.venv/
+backend/.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+htmlcov/
+.coverage
+
+# Local DB & Docker volumes
+*.db
+*.sqlite3
+pgdata/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/settings.json
+.idea/
