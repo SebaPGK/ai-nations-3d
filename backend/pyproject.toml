@@ -43,6 +43,7 @@ asyncio_default_fixture_loop_scope = "function"
 markers = [
     "guided_task: Milestone 1 hands-on exercises",
     "milestone2_task: Milestone 2 LangGraph hands-on exercises",
+    "milestone3_task: Milestone 3 Eval-First hands-on exercises",
 ]
 
 [tool.ruff]
