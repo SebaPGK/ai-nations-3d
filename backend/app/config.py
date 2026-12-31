@@ -12,6 +12,7 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
+    # mock ($0) | hybrid (live where keys exist, mock otherwise) | live (strict)
     llm_mode: Literal["mock", "hybrid", "live"] = "mock"
     database_url: str = "postgresql+asyncpg://ainations:ainations_dev@localhost:5432/ainations"
 
@@ -22,12 +23,18 @@ class Settings(BaseSettings):
     anthropic_daily_cap_usd: float = 0.15
     openai_daily_cap_usd: float = 0.15
 
-    # Token & idle guardrails
+    # Model IDs (override in .env to trade cost vs. reasoning effort)
+    gemini_leader_model: str = "gemini-4-neon"
+    gemini_thinking_level: Literal["minimal", "low", "medium", "high"] = "high"
+    anthropic_leader_model: str = "claude-sonnet-5-6"
+    openai_leader_model: str = "gpt-6.2-sol"
+
+    # Token & idle guardrails (note: max_output_tokens covers BOTH thinking + JSON output!)
     leader_max_thinking_tokens: int = 1024
-    leader_max_output_tokens: int = 512
+    leader_max_output_tokens: int = 4096
     idle_hibernate_minutes: int = 5
 
-    # Optional provider keys (unused while llm_mode == "mock")
+    # Provider API keys (leave blank while llm_mode == "mock")
     gemini_api_key: str = ""
     anthropic_api_key: str = ""
     openai_api_key: str = ""

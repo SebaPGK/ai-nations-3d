@@ -62,6 +62,7 @@ def build_leader_prompt(
         )
     parts.append(
         "\nReturn a valid LeaderDecision JSON choosing at most one build_order "
-        "you can afford from the catalog above."
+        "you can afford from the catalog above. Keep private_reasoning concise "
+        "(2-3 sentences max) and public_speech to 1-2 sentences."
     )
     return "\n".join(parts)

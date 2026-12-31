@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.ai.governor import BudgetGovernor
 from app.ai.leader_graph import LeaderTurnRunner
-from app.ai.providers import MockLeaderProvider
+from app.ai.providers import LiveProviderRouter, build_provider_for_settings
 from app.config import settings
 from app.engine.catalog import AssetCatalog, load_catalog
 from app.engine.world import WorldEngine
@@ -26,11 +26,12 @@ app.add_middleware(
 
 engine = WorldEngine()
 governor = BudgetGovernor.from_settings(settings)
+active_provider = build_provider_for_settings(settings)
 leader_runner = LeaderTurnRunner(
     world=engine.state,
     catalog=load_catalog(),
     governor=governor,
-    provider=MockLeaderProvider(),
+    provider=active_provider,
 )
 connected_clients: set[WebSocket] = set()
 
@@ -71,6 +72,15 @@ async def get_catalog() -> AssetCatalog:
 @app.get("/api/budget")
 async def get_budget() -> dict[str, object]:
     return governor.summary()
+
+
+@app.get("/api/providers")
+async def get_providers() -> dict[str, object]:
+    if isinstance(active_provider, LiveProviderRouter):
+        status = active_provider.configured_providers()
+    else:
+        status = {"gemini": "mock", "anthropic": "mock", "openai": "mock"}
+    return {"llm_mode": settings.llm_mode, "providers": status}
 
 
 @app.post("/api/step", response_model=WorldState)
