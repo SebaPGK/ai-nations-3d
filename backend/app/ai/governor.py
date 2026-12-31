@@ -86,10 +86,20 @@ class BudgetGovernor:
         - ratio >= 0.75 -> CognitiveMode.THROTTLED
         - else -> CognitiveMode.ACTIVE
         """
-        raise NotImplementedError(
-            "Milestone 1 Task 3a: implement BudgetGovernor.current_mode() "
-            "(see docs/MILESTONE_1_GUIDE.md)"
-        )
+        if self.hibernating:
+            return CognitiveMode.HIBERNATING
+        
+        if self.global_daily_cap_usd <= 0:
+            return CognitiveMode.FROZEN_COGNITION
+        
+        ratio = self.total_daily_spend(now) / self.global_daily_cap_usd
+        if ratio >= 1.0:
+            return CognitiveMode.FROZEN_COGNITION
+        
+        if ratio >= 0.75:
+            return CognitiveMode.THROTTLED
+        
+        return CognitiveMode.ACTIVE
 
     def can_spend(
         self,
@@ -107,7 +117,18 @@ class BudgetGovernor:
           (If provider is missing from self.provider_caps, default its cap to 0.0.)
         - Otherwise return True.
         """
-        raise NotImplementedError(
-            "Milestone 1 Task 3b: implement BudgetGovernor.can_spend() "
-            "(see docs/MILESTONE_1_GUIDE.md)"
-        )
+        
+        if self.hibernating or estimated_usd < 0:
+            return False
+        
+        if self.total_daily_spend(now) + estimated_usd > self.global_daily_cap_usd:
+            return False
+        
+        if self.hourly_spend(now) + estimated_usd > self.hourly_burst_cap_usd:
+            return False
+        
+        provider_cap = self.provider_caps.get(provider, 0.0)
+        if self.provider_daily_spend(provider, now) + estimated_usd > provider_cap:
+            return False
+        
+        return True

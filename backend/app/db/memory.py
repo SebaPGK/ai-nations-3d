@@ -52,10 +52,27 @@ def cosine_similarity(a: list[float], b: list[float]) -> float:
     - Return 0.0 if either vector has L2 norm == 0.0.
     - Otherwise return dot(a, b) / (norm(a) * norm(b)).
     """
-    _ = math.sqrt  # keeps math imported for your implementation
-    raise NotImplementedError(
-        "Milestone 1 Task 2a: implement cosine_similarity() (see docs/MILESTONE_1_GUIDE.md)"
-    )
+    if len(a) == 0:
+        raise ValueError(
+            "Vector a is empty!"
+        )
+    if len(b) == 0:
+        raise ValueError(
+            "Vector b is empty!"
+        )
+    if len(a) != len(b):
+        raise ValueError(
+            "Vectors are not of the same length!"
+        )
+    
+    # Return 0.0 if either vector has L2 norm == 0.0
+    norm_a = math.sqrt(sum([x**2 for x in a]))
+    norm_b = math.sqrt(sum([x**2 for x in b]))
+    if norm_a == 0 or norm_b == 0:
+        return 0.0
+    
+    dot = sum(x * y for x, y in zip(a, b, strict=True))
+    return dot / (norm_a * norm_b)
 
 
 def rank_memories(
@@ -78,6 +95,26 @@ def rank_memories(
       - score = 0.40 * semantic + 0.25 * lexical + 0.20 * recency + 0.15 * importance
     Sort descending by score and return top `limit` ScoredMemory objects.
     """
-    raise NotImplementedError(
-        "Milestone 1 Task 2b: implement rank_memories() (see docs/MILESTONE_1_GUIDE.md)"
-    )
+    
+    scores: list[ScoredMemory] = []
+    for memory in memories:
+        if memory.agent_id == agent_id:
+            semantic = max(0.0, cosine_similarity(query_embedding, memory.embedding))
+            lexical = keyword_overlap_score(query_text, memory.content)
+            recency = math.exp(-max(0, current_day - memory.day) / 3.0)
+            importance = memory.importance / 10.0
+            score = 0.40 * semantic + 0.25 * lexical + 0.20 * recency + 0.15 * importance
+            
+            scored_memory  = ScoredMemory(
+                memory = memory,
+                semantic = semantic,
+                lexical = lexical,
+                recency = recency,
+                importance = importance,
+                score = score
+            )
+            
+            scores.append(scored_memory)
+    
+    scores.sort(key=lambda item: item.score, reverse=True)
+    return scores[:limit]

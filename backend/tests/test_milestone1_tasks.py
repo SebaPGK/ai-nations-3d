@@ -58,6 +58,8 @@ def test_task1_hungry_citizen_buys_food_and_day_wraps() -> None:
 @pytest.mark.guided_task
 def test_task2_cosine_similarity_edge_cases() -> None:
     assert cosine_similarity([1.0, 0.0], [1.0, 0.0]) == pytest.approx(1.0)
+    assert cosine_similarity([1.0, -1.0], [1.0, -1.0]) == pytest.approx(1.0)
+    assert cosine_similarity([2.0, 2.0], [-2.0, -2.0]) == pytest.approx(-1.0)
     assert cosine_similarity([1.0, 0.0], [0.0, 1.0]) == pytest.approx(0.0)
     assert cosine_similarity([0.0, 0.0], [1.0, 2.0]) == pytest.approx(0.0)
     with pytest.raises(ValueError):
