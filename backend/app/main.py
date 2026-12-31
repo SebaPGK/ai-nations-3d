@@ -4,6 +4,8 @@ from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.ai.governor import BudgetGovernor
+from app.ai.leader_graph import LeaderTurnRunner
+from app.ai.providers import MockLeaderProvider
 from app.config import settings
 from app.engine.catalog import AssetCatalog, load_catalog
 from app.engine.world import WorldEngine
@@ -24,7 +26,25 @@ app.add_middleware(
 
 engine = WorldEngine()
 governor = BudgetGovernor.from_settings(settings)
+leader_runner = LeaderTurnRunner(
+    world=engine.state,
+    catalog=load_catalog(),
+    governor=governor,
+    provider=MockLeaderProvider(),
+)
 connected_clients: set[WebSocket] = set()
+
+
+async def _broadcast_world() -> None:
+    payload = engine.state.model_dump(mode="json")
+    stale: list[WebSocket] = []
+    for ws in connected_clients:
+        try:
+            await ws.send_json({"type": "world_state", "data": payload})
+        except Exception:
+            stale.append(ws)
+    for ws in stale:
+        connected_clients.discard(ws)
 
 
 @app.get("/health")
@@ -60,17 +80,30 @@ async def step_world(dt_hours: float = 1.0) -> WorldState:
     except NotImplementedError as exc:
         raise HTTPException(status_code=501, detail=str(exc)) from exc
 
-    payload = state.model_dump(mode="json")
-    stale: list[WebSocket] = []
-    for ws in connected_clients:
-        try:
-            await ws.send_json({"type": "world_state", "data": payload})
-        except Exception:
-            stale.append(ws)
-    for ws in stale:
-        connected_clients.discard(ws)
-
+    await _broadcast_world()
     return state
+
+
+@app.post("/api/leader-turn/{planet_id}")
+async def trigger_leader_turn(planet_id: str) -> dict[str, object]:
+    """Run one LangGraph decision cycle for a planet's embodied AI leader."""
+    if planet_id not in engine.state.planets:
+        raise HTTPException(status_code=404, detail=f"Unknown planet: {planet_id}")
+    try:
+        result = await leader_runner.run_turn(planet_id)
+    except NotImplementedError as exc:
+        raise HTTPException(status_code=501, detail=str(exc)) from exc
+
+    await _broadcast_world()
+    decision = result.get("decision")
+    return {
+        "planet_id": planet_id,
+        "provider_used": result.get("provider_used", "none"),
+        "retry_count": result.get("retry_count", 0),
+        "budget_blocked": result.get("budget_blocked", False),
+        "applied_events": result.get("applied_events", []),
+        "decision": decision.model_dump(mode="json") if decision is not None else None,
+    }
 
 
 @app.websocket("/ws/world")

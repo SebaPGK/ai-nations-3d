@@ -13,6 +13,7 @@ dependencies = [
     "pydantic>=2.9.0",
     "pydantic-settings>=2.6.0",
     "httpx>=0.27.0",
+    "langgraph>=0.2.50",
 ]
 
 [project.optional-dependencies]
@@ -25,6 +26,11 @@ db = [
     "asyncpg>=0.30.0",
     "pgvector>=0.3.6",
 ]
+live = [
+    "google-genai>=1.0.0",
+    "anthropic>=0.40.0",
+    "openai>=1.55.0",
+]
 
 [tool.setuptools.packages.find]
 where = ["."]
@@ -35,7 +41,8 @@ testpaths = ["tests"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 markers = [
-    "guided_task: Milestone 1 hands-on exercises for Sebastian to implement",
+    "guided_task: Milestone 1 hands-on exercises",
+    "milestone2_task: Milestone 2 LangGraph hands-on exercises",
 ]
 
 [tool.ruff]
