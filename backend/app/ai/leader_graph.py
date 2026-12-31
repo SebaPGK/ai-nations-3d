@@ -192,10 +192,37 @@ class LeaderTurnRunner:
         - If `errors` is empty, return:
           `{"validation_errors": []}`
         """
-        raise NotImplementedError(
-            "Milestone 2 Task 4: implement LeaderTurnRunner.validate_policy_node() "
-            "(see docs/MILESTONE_2_GUIDE.md)"
-        )
+        
+        decision = state.get("decision")
+        planet = self.world.planets[state["planet_id"]]
+        
+        if state.get("budget_blocked") or decision is None:
+            return {"validation_errors": state.get("validation_errors", ["No decision"])}
+        
+        errors: list[str] = []
+        
+        if decision.new_tax_rate is not None and not (0.0 <= decision.new_tax_rate <= 0.6):
+            errors.append("Tax rate not in bounds (must be between 0.0 and 0.60")
+        
+        if decision.build_order is not None:
+            spec = self.catalog.building_map().get(decision.build_order.catalog_id)
+            if spec is None:
+                errors.append("Provided unknown catalog_id")
+            else:
+                if spec.cost_credits > planet.treasury:
+                    errors.append("Not enough money")
+                if spec.cost_ore > planet.ore_stock:
+                    errors.append("Not enough ore in stock")
+                if spec.cost_energy > planet.energy_stock:
+                    errors.append("Not enough energy")
+        
+        if decision.target_moon_id is not None and decision.target_moon_id not in self.world.moons:
+            errors.append("Provided moon id doesn't exist")
+            
+        if len(errors) == 0:
+            return {"validation_errors": []}
+        else:
+            return {"validation_errors": errors, "retry_count": state.get("retry_count", 0) + 1}
 
     async def apply_order_node(self, state: LeaderTurnState) -> dict[str, Any]:
         """Apply a validated LeaderDecision atomically to the planet & leader.
@@ -216,11 +243,35 @@ class LeaderTurnRunner:
             position=pos, status="planned")` to `planet.buildings` and log an event!
         - Return `{"applied_events": events}`.
         """
-        _ = BuildingInstance  # keeps import ready for your implementation
-        raise NotImplementedError(
-            "Milestone 2 Task 6: implement LeaderTurnRunner.apply_order_node() "
-            "(see docs/MILESTONE_2_GUIDE.md)"
-        )
+        decision = state["decision"]
+        planet = self.world.planets[state["planet_id"]]
+        leader = self.world.agents[state["leader_id"]]
+        
+        events: list[str] = []
+        
+        if decision is not None:
+            if decision.new_tax_rate is not None:
+                planet.tax_rate = decision.new_tax_rate
+                events.append(f"tax_rate:{decision.new_tax_rate:.2f}")
+        
+            leader.last_speech = decision.public_speech
+            events.append(f"speech:{decision.public_speech}")
+            
+            if decision.build_order is not None:
+                spec = self.catalog.building_map()[decision.build_order.catalog_id]
+                planet.treasury -= spec.cost_credits
+                planet.ore_stock -= spec.cost_ore
+                planet.energy_stock -= spec.cost_energy
+                
+                pos = find_open_build_slot(planet)
+                building_id  = f"{planet.id}_{spec.id}_{len(planet.buildings) + 1}"
+                planet.buildings.append(BuildingInstance(id=building_id, catalog_id=spec.id, 
+                    planet_id=planet.id, position=pos, status="planned"))
+                
+                events.append(f"build_planned:{spec.id}@({pos.x},{pos.z})")
+        
+        return {"applied_events": events}
+            
 
     async def fallback_node(self, state: LeaderTurnState) -> dict[str, Any]:
         """Safe exit when BudgetGovernor blocks the call or retries are exhausted."""
@@ -246,11 +297,32 @@ class LeaderTurnRunner:
           {"apply": "apply_order", "retry": "deliberate", "fallback": "fallback"}
         - Return `graph.compile()`
         """
-        _ = (END, START, StateGraph)  # keeps imports ready for your implementation
-        raise NotImplementedError(
-            "Milestone 2 Task 5b: implement LeaderTurnRunner.build_graph() "
-            "(see docs/MILESTONE_2_GUIDE.md)"
+        graph = StateGraph(LeaderTurnState)
+        graph.add_node("observe", self.observe_node)
+        graph.add_node("retrieve_memory", self.retrieve_memory_node)
+        graph.add_node("deliberate", self.deliberate_node)
+        graph.add_node("validate_policy", self.validate_policy_node)
+        graph.add_node("apply_order", self.apply_order_node)
+        graph.add_node("fallback", self.fallback_node)
+        graph.add_edge(START, "observe").add_edge(
+            "observe", "retrieve_memory").add_edge(
+                "retrieve_memory", "deliberate").add_edge(
+                    "deliberate", "validate_policy")
+        graph.add_edge("apply_order", END)
+        graph.add_edge("fallback", END)
+        
+        graph.add_conditional_edges(
+            "validate_policy",
+            route_after_validation,
+            {
+                "apply": "apply_order",
+                "retry": "deliberate",
+                "fallback": "fallback"
+            }
         )
+        
+        return graph.compile()
+        
 
     async def run_turn(self, planet_id: str) -> LeaderTurnState:
         if self._graph is None:

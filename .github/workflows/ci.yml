@@ -23,5 +23,5 @@ jobs:
           pip install -e ".[dev]"
       - name: Lint with ruff
         run: ruff check app tests
-      - name: Run verified test suite (M1 + scaffold)
-        run: pytest -m "not milestone2_task" -v
+      - name: Run full test suite (M1 + M2 + scaffold)
+        run: pytest -v

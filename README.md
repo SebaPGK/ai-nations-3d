@@ -47,7 +47,7 @@ Visit `http://localhost:8000/docs` for interactive API docs or `http://localhost
 
 - [x] **Milestone 0:** Repo structure, Docker `pgvector`, CI pipeline, Godot 4.8 Compatibility shell
 - [x] **Milestone 1:** FastAPI world engine, deterministic colony economy, `pgvector` hybrid RAG memory, `BudgetGovernor`
-- [ ] **Milestone 2:** LangGraph leader decision pipeline + live Gemini/Anthropic/OpenAI adapters
+- [x] **Milestone 2:** LangGraph leader decision pipeline + live Gemini/Anthropic/OpenAI adapters
 - [ ] **Milestone 3:** Eval-first crisis benchmark suite (Claude vs. ChatGPT vs. Gemini) + observability
 - [ ] **Milestone 4:** Custom `ai-nations-mcp` server for live world inspection, memory search & crisis injection
 - [ ] **Milestone 5:** Godot 4 3D Planetary System & Colony View (WebGL) + GCP/Terraform deployment
