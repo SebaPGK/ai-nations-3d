@@ -14,6 +14,7 @@ def build_leader_observation(world: WorldState, planet_id: str, catalog: AssetCa
     ]
     avg_hunger = sum(c.hunger for c in citizens) / max(1, len(citizens))
     avg_energy = sum(c.energy for c in citizens) / max(1, len(citizens))
+    avg_social = sum(c.social for c in citizens) / max(1, len(citizens))
     avg_approval = sum(c.approval for c in citizens) / max(1, len(citizens))
     existing_ids = [b.catalog_id for b in planet.buildings]
     unclaimed_moons = [
@@ -32,7 +33,8 @@ def build_leader_observation(world: WorldState, planet_id: str, catalog: AssetCa
         ),
         (
             f"Colonists ({len(citizens)}): avg_hunger={avg_hunger:.1f}, "
-            f"avg_energy={avg_energy:.1f}, avg_approval={avg_approval:.1f}"
+            f"avg_energy={avg_energy:.1f}, avg_social={avg_social:.1f}, "
+            f"avg_approval={avg_approval:.1f}"
         ),
         f"Current Structures: {', '.join(existing_ids) or 'none'}",
         f"Unclaimed Moons: {', '.join(unclaimed_moons) or 'none'}",
