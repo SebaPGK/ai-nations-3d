@@ -1,0 +1,28 @@
+# Keep Docker build context tiny and secret-free
+.git/
+.github/
+.env
+.env.*
+**/.venv/
+**/__pycache__/
+**/*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Exclude 3D client binaries, cache, and licensed Synty assets
+client/Assets/
+client/assets/
+client/.godot/
+client/builds/
+client/frames/
+client/scenes/
+client/scripts/
+client/tools/
+
+# Exclude Terraform state and docs
+deploy/terraform/.terraform/
+deploy/terraform/*.tfstate*
+deploy/terraform/*.tfvars
+docs/
+scripts/

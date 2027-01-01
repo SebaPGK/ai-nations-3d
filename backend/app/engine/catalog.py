@@ -1,6 +1,7 @@
 """Shared building & asset catalog loader used by AI leader prompts, validation, and API."""
 
 import json
+import os
 from functools import lru_cache
 from pathlib import Path
 
@@ -62,6 +63,9 @@ class AssetCatalog(BaseModel):
 
 
 def _default_catalog_path() -> Path:
+    env_path = os.environ.get("CATALOG_PATH")
+    if env_path:
+        return Path(env_path)
     repo_root = Path(__file__).resolve().parents[3]
     return repo_root / "client" / "data" / "building_catalog.json"
 

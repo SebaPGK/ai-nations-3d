@@ -1,0 +1,9 @@
+# Copy to terraform.tfvars (gitignored) and fill in your GCP Project ID:
+#   cp terraform.tfvars.example terraform.tfvars
+
+project_id        = "your-gcp-project-id"
+region            = "us-central1"
+zone              = "us-central1-a"
+instance_name     = "ai-nations-3d"
+machine_type      = "e2-micro"
+boot_disk_size_gb = 30

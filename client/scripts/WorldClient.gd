@@ -78,6 +78,7 @@ const BIOME_PRESETS := {
 
 
 func _ready() -> void:
+	_configure_endpoints()
 	action_http.request_completed.connect(_on_action_http_completed)
 	_build_nav_buttons()
 	_build_action_buttons()
@@ -87,7 +88,20 @@ func _ready() -> void:
 
 	var err: int = _socket.connect_to_url(ws_url)
 	if err != OK:
-		status_label.text = "AI Nations 3D — Offline preview mode (start FastAPI on :8000)"
+		status_label.text = "AI Nations 3D — Offline preview mode (backend unreachable)"
+
+
+func _configure_endpoints() -> void:
+	if not OS.has_feature("web"):
+		return
+	var origin: String = str(JavaScriptBridge.eval("window.location.origin"))
+	var host: String = str(JavaScriptBridge.eval("window.location.host"))
+	var proto: String = str(JavaScriptBridge.eval("window.location.protocol"))
+	if not origin.is_empty() and origin != "null":
+		api_base_url = origin
+	if not host.is_empty() and host != "null":
+		var ws_scheme: String = "wss" if proto == "https:" else "ws"
+		ws_url = "%s://%s/ws/world" % [ws_scheme, host]
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -212,7 +226,7 @@ func _post_action(path: String, pending_msg: String) -> void:
 	)
 	if err != OK:
 		_http_busy = false
-		feedback_label.text = "HTTP error (is FastAPI running on :8000?)"
+		feedback_label.text = "HTTP error (backend unreachable at %s)" % api_base_url
 
 
 func _on_action_http_completed(

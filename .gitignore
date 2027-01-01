@@ -31,6 +31,16 @@ htmlcov/
 *.sqlite3
 pgdata/
 
+# Terraform (never commit state, provider caches, or secret tfvars)
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+override.tf
+override.tf.json
+
 # OS & Editors
 .DS_Store
 Thumbs.db

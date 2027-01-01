@@ -1,0 +1,25 @@
+# Caddy reverse proxy for AI Nations 3D
+# - Defaults to HTTP on :80 for raw IP access.
+# - Set SITE_ADDRESS in .env (e.g. ainations.yourdomain.com or <VM_IP>.nip.io)
+#   to enable automatic Let's Encrypt HTTPS + WSS certificates!
+
+{$SITE_ADDRESS::80} {
+	encode zstd gzip
+
+	# FastAPI REST + WebSocket world stream + Swagger docs
+	@backend {
+		path /api/* /ws/* /health /docs /docs/* /openapi.json /redoc /redoc/*
+	}
+	handle @backend {
+		reverse_proxy backend:8000
+	}
+
+	# Exported Godot 4.8 Single-Threaded WebGL client
+	handle {
+		root * /srv/web
+		file_server
+		header /index.html Cache-Control "no-cache"
+		header *.wasm Cache-Control "public, max-age=604800"
+		header *.pck Cache-Control "public, max-age=604800"
+	}
+}

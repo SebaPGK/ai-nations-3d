@@ -46,7 +46,8 @@ func setup(
 	add_child(_name_label)
 
 	_speech_label = Label3D.new()
-	_speech_label.position = Vector3(0.0, 3.45, 0.0)
+	_speech_label.position = Vector3(0.0, 3.25, 0.0)
+	_speech_label.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	_speech_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	_speech_label.pixel_size = 0.009
 	_speech_label.font_size = 48
