@@ -15,7 +15,7 @@ from app.ai.providers import LeaderLLMProvider, MockLeaderProvider
 from app.db.memory import rank_memories
 from app.engine.catalog import AssetCatalog, load_catalog
 from app.engine.world import WorldEngine
-from app.schemas import AgentRole, MemoryRecord
+from app.schemas import MemoryRecord
 
 
 def _default_memories() -> list[MemoryRecord]:
@@ -156,11 +156,31 @@ class NationsMCPContext:
           `{"id": item.memory.id, "day": item.memory.day, "content": item.memory.content,
             "score": round(item.score, 4), "lexical": round(item.lexical, 4)}`
         """
-        _ = (rank_memories, agent_id, query_text, limit)
-        raise NotImplementedError(
-            "Milestone 4 Task 10: implement NationsMCPContext.search_agent_memories() "
-            "(see docs/MILESTONE_4_GUIDE.md)"
+        if agent_id not in self.engine.state.agents:
+            raise ValueError("Unknown agent id")
+
+        if limit < 1:
+            raise ValueError("Limit must be at least 1")
+
+        scored_memories = rank_memories(
+            memories=self.memories,
+            agent_id=agent_id,
+            query_text=query_text,
+            query_embedding=[1.0, 0.0, 0.0],
+            current_day=self.engine.state.day,
+            limit=limit,
         )
+
+        return [
+            {
+                "id": item.memory.id,
+                "day": item.memory.day,
+                "content": item.memory.content,
+                "score": round(item.score, 4),
+                "lexical": round(item.lexical, 4),
+            }
+            for item in scored_memories
+        ]
 
     def inject_crisis(self, planet_id: str, crisis_type: str) -> dict[str, Any]:
         """Inject a named crisis onto a planet for live demos or agent testing.
@@ -177,11 +197,36 @@ class NationsMCPContext:
         - Return `{"planet_id": planet_id, "crisis_type": crisis_type,
           "report": self.get_planet_report(planet_id)}`.
         """
-        _ = (AgentRole, planet_id, crisis_type)
-        raise NotImplementedError(
-            "Milestone 4 Task 11: implement NationsMCPContext.inject_crisis() "
-            "(see docs/MILESTONE_4_GUIDE.md)"
-        )
+
+        if planet_id not in self.engine.state.planets:
+            raise ValueError("Unknown planet id")
+
+        planet = self.engine.state.planets[planet_id]
+        citizens = self.engine.get_citizens(planet_id)
+
+        if crisis_type == "famine":
+            planet.food_stock = 4
+            for citizen in citizens:
+                citizen.hunger = 22.0
+                citizen.approval = 38.0
+        elif crisis_type == "blackout":
+            planet.energy_stock = 5
+        elif crisis_type == "revolt":
+            planet.tax_rate = 0.35
+            for citizen in citizens:
+                citizen.social = 20.0
+                citizen.approval = 24.0
+        elif crisis_type == "windfall":
+            planet.treasury += 500.0
+            planet.ore_stock += 40
+        else:
+            raise ValueError("Unknown crisis")
+
+        return {
+            "planet_id": planet_id,
+            "crisis_type": crisis_type,
+            "report": self.get_planet_report(planet_id),
+        }
 
     async def trigger_leader_turn(self, planet_id: str) -> dict[str, Any]:
         """Run one LangGraph leader turn on `planet_id` and return a structured MCP payload.
@@ -199,11 +244,23 @@ class NationsMCPContext:
           - `"applied_events"`: `result.get("applied_events", [])`
           - `"decision"`: `decision.model_dump(mode="json") if decision is not None else None`
         """
-        _ = planet_id
-        raise NotImplementedError(
-            "Milestone 4 Task 12: implement NationsMCPContext.trigger_leader_turn() "
-            "(see docs/MILESTONE_4_GUIDE.md)"
-        )
+
+        if planet_id not in self.engine.state.planets:
+            raise ValueError("Unknown planet id")
+
+        result = await self.runner.run_turn(planet_id)
+
+        decision = result.get("decision")
+
+        return {
+            "planet_id": planet_id,
+            "provider_used": result.get("provider_used", "none"),
+            "retry_count": int(result.get("retry_count", 0)),
+            "budget_blocked": bool(result.get("budget_blocked", False)),
+            "cost_usd": float(result.get("cost_usd", 0.0)),
+            "applied_events": result.get("applied_events", []),
+            "decision": decision.model_dump(mode="json") if decision is not None else None,
+        }
 
 
 def create_mcp_server(ctx: NationsMCPContext | None = None) -> MCPServer:

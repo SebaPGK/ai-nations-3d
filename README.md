@@ -66,5 +66,5 @@ Reproducible via `python scripts/run_evals.py --live --planet planet_gemini` (**
 - [x] **Milestone 1:** FastAPI world engine, deterministic colony economy, `pgvector` hybrid RAG memory, `BudgetGovernor`
 - [x] **Milestone 2:** LangGraph leader decision pipeline + live Gemini/Anthropic/OpenAI adapters
 - [x] **Milestone 3:** Eval-first crisis benchmark suite (Claude vs. ChatGPT vs. Gemini) + observability
-- [ ] **Milestone 4:** Custom `ai-nations-mcp` server for live world inspection, memory search & crisis injection
+- [x] **Milestone 4:** Custom `ai-nations-mcp` server for live world inspection, memory search & crisis injection
 - [ ] **Milestone 5:** Godot 4 3D Planetary System & Colony View (WebGL) + GCP/Terraform deployment
