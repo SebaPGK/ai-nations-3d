@@ -9,6 +9,7 @@ from app.ai.providers import LiveProviderRouter, build_provider_for_settings
 from app.config import settings
 from app.engine.catalog import AssetCatalog, load_catalog
 from app.engine.world import WorldEngine
+from app.mcp_server import NationsMCPContext
 from app.schemas import WorldState
 
 app = FastAPI(
@@ -25,11 +26,18 @@ app.add_middleware(
 )
 
 engine = WorldEngine()
+catalog = load_catalog()
 governor = BudgetGovernor.from_settings(settings)
 active_provider = build_provider_for_settings(settings)
 leader_runner = LeaderTurnRunner(
     world=engine.state,
-    catalog=load_catalog(),
+    catalog=catalog,
+    governor=governor,
+    provider=active_provider,
+)
+mcp_ctx = NationsMCPContext(
+    engine=engine,
+    catalog=catalog,
     governor=governor,
     provider=active_provider,
 )
@@ -38,10 +46,11 @@ connected_clients: set[WebSocket] = set()
 
 async def _broadcast_world() -> None:
     payload = engine.state.model_dump(mode="json")
+    budget = governor.summary()
     stale: list[WebSocket] = []
     for ws in connected_clients:
         try:
-            await ws.send_json({"type": "world_state", "data": payload})
+            await ws.send_json({"type": "world_state", "data": payload, "budget": budget})
         except Exception:
             stale.append(ws)
     for ws in stale:
@@ -87,11 +96,24 @@ async def get_providers() -> dict[str, object]:
 async def step_world(dt_hours: float = 1.0) -> WorldState:
     try:
         state = engine.tick_needs_and_economy(dt_hours=dt_hours)
+        engine.advance_construction(dt_hours=dt_hours, catalog=catalog)
     except NotImplementedError as exc:
         raise HTTPException(status_code=501, detail=str(exc)) from exc
 
     await _broadcast_world()
     return state
+
+
+@app.post("/api/crisis/{planet_id}/{crisis_type}")
+async def trigger_crisis_endpoint(planet_id: str, crisis_type: str) -> dict[str, object]:
+    """Inject a named crisis (`famine`, `blackout`, `revolt`, `windfall`) and broadcast."""
+    try:
+        out = mcp_ctx.inject_crisis(planet_id, crisis_type)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    await _broadcast_world()
+    return out
 
 
 @app.post("/api/leader-turn/{planet_id}")
@@ -124,7 +146,11 @@ async def ws_world(websocket: WebSocket) -> None:
     governor.hibernating = False
     try:
         await websocket.send_json(
-            {"type": "world_state", "data": engine.state.model_dump(mode="json")}
+            {
+                "type": "world_state",
+                "data": engine.state.model_dump(mode="json"),
+                "budget": governor.summary(),
+            }
         )
         while True:
             msg = await websocket.receive_json()

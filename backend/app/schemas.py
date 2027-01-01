@@ -84,6 +84,7 @@ class Agent(BaseModel):
     approval: float = Field(default=70.0, ge=0.0, le=100.0)
     current_activity: str = "idle"
     last_speech: str = ""
+    last_reasoning: str = ""
 
 
 class WorldState(BaseModel):

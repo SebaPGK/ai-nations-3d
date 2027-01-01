@@ -35,11 +35,11 @@ MAX_LEADER_RETRIES = 2
 ESTIMATED_LEADER_TURN_USD = 0.04
 
 
-def find_open_build_slot(planet: Planet, min_spacing: float = 20.0) -> Vec3:
+def find_open_build_slot(planet: Planet, min_spacing: float = 26.0) -> Vec3:
     """Pick the first open colony coordinate on an expanding spiral that avoids overlap."""
-    for step in range(1, 36):
-        angle = step * 0.9
-        radius = 18.0 + step * 2.5
+    for step in range(1, 48):
+        angle = step * 0.85
+        radius = 24.0 + step * 2.2
         cand = Vec3(
             x=round(math.cos(angle) * radius, 1),
             y=0.0,
@@ -255,6 +255,7 @@ class LeaderTurnRunner:
                 events.append(f"tax_rate:{decision.new_tax_rate:.2f}")
         
             leader.last_speech = decision.public_speech
+            leader.last_reasoning = decision.private_reasoning
             events.append(f"speech:{decision.public_speech}")
             
             if decision.build_order is not None:

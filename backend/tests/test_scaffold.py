@@ -53,3 +53,21 @@ def test_websocket_sends_initial_world_snapshot() -> None:
         assert len(msg["data"]["planets"]) == 3
         ws.send_json({"type": "ping"})
         assert ws.receive_json() == {"type": "pong"}
+
+
+def test_construction_progress_transitions_planned_to_operational() -> None:
+    from app.engine.catalog import load_catalog
+    from app.engine.world import WorldEngine
+
+    eng = WorldEngine()
+    cat = load_catalog()
+    planned = [b for b in eng.state.planets["planet_claude"].buildings if b.status == "planned"]
+    assert len(planned) == 1
+    lab = planned[0]
+
+    eng.advance_construction(dt_hours=4.0, catalog=cat)
+    assert lab.status == "constructing"
+
+    completed = eng.advance_construction(dt_hours=12.0, catalog=cat)
+    assert lab.status == "operational"
+    assert "planet_claude:research_lab" in completed
