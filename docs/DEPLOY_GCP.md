@@ -102,8 +102,8 @@ gcloud compute scp --recurse client/builds/web/* ai-nations-3d:/opt/ai-nations/c
 
 ```bash
 cd /opt/ai-nations
-docker compose -f deploy/docker-compose.prod.yml up -d --build
-docker compose -f deploy/docker-compose.prod.yml ps
+sudo docker compose --env-file .env -f deploy/docker-compose.prod.yml up -d --build
+sudo docker compose --env-file .env -f deploy/docker-compose.prod.yml ps
 ```
 
 Open `https://<SITE_ADDRESS>` in your browser — you should see the full 3D Solar System & Colony HUD streaming live over `wss://`!
