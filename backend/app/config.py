@@ -23,11 +23,13 @@ class Settings(BaseSettings):
     anthropic_daily_cap_usd: float = 0.15
     openai_daily_cap_usd: float = 0.15
 
-    # Model IDs (override in .env to trade cost vs. reasoning effort)
+    # Model IDs & reasoning effort (override in .env to trade cost vs. reasoning effort)
     gemini_leader_model: str = "gemini-4-neon"
     gemini_thinking_level: Literal["minimal", "low", "medium", "high"] = "high"
     anthropic_leader_model: str = "claude-sonnet-5-6"
+    anthropic_effort: Literal["low", "medium", "high", "xhigh", "max"] = "low"
     openai_leader_model: str = "gpt-6.2-sol"
+    openai_reasoning_effort: Literal["none", "low", "medium", "high", "xhigh", "max"] = "low"
 
     # Token & idle guardrails (note: max_output_tokens covers BOTH thinking + JSON output!)
     leader_max_thinking_tokens: int = 1024

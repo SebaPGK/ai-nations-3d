@@ -262,6 +262,7 @@ class LiveProviderRouter(LeaderLLMProvider):
         response = await client.messages.create(
             model=model,
             max_tokens=self.cfg.leader_max_output_tokens,
+            output_config={"effort": self.cfg.anthropic_effort},
             tools=[
                 {
                     "name": "submit_leader_decision",
@@ -298,10 +299,11 @@ class LiveProviderRouter(LeaderLLMProvider):
 
         model = self.cfg.openai_leader_model
         client = openai.AsyncOpenAI(api_key=self.cfg.openai_api_key)
-        completion = await client.beta.chat.completions.parse(
+        completion = await client.chat.completions.parse(
             model=model,
             messages=[{"role": "user", "content": prompt}],
             response_format=LeaderDecision,
+            reasoning_effort=self.cfg.openai_reasoning_effort,
             max_completion_tokens=self.cfg.leader_max_output_tokens,
         )
         parsed = completion.choices[0].message.parsed
