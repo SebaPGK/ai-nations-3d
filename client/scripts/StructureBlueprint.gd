@@ -105,12 +105,13 @@ func _create_footprint_ring() -> void:
 func _create_status_label() -> void:
 	_status_label = Label3D.new()
 	_status_label.name = "BlueprintLabel"
-	_status_label.position = Vector3(0.0, 14.5, 0.0)
+	_status_label.position = Vector3(0.0, 12.5, 0.0)
 	_status_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	_status_label.no_depth_test = true
-	_status_label.pixel_size = 0.02
-	_status_label.font_size = 96
-	_status_label.outline_size = 20
+	_status_label.font = SciFiTheme.font_display_semi()
+	_status_label.pixel_size = 0.011
+	_status_label.font_size = 64
+	_status_label.outline_size = 14
 	add_child(_status_label)
 
 

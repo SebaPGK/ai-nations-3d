@@ -84,6 +84,7 @@ try {
                 "cd /opt/ai-nations",
                 "git pull --ff-only",
                 "sudo docker compose --env-file .env -f deploy/docker-compose.prod.yml up -d --build",
+                "sudo docker compose --env-file .env -f deploy/docker-compose.prod.yml restart caddy",
                 "sudo docker compose --env-file .env -f deploy/docker-compose.prod.yml ps"
             ) -join " && "
             gcloud compute ssh $Instance --zone=$Zone --project=$ProjectId --command=$remoteCmd
