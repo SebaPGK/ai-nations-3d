@@ -22,6 +22,6 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e ".[dev]"
       - name: Lint with ruff
-        run: ruff check app tests
-      - name: Run full test suite (all 24 tests: M1-M4 + providers + scaffold)
+        run: ruff check app tests scripts
+      - name: "Run full test suite (M1-M5 + providers + scaffold)"
         run: pytest -v
