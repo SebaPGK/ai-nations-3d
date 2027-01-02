@@ -37,7 +37,9 @@ var _ticker_label: Label
 var _vertical_root: Control
 var _vertical_frame: Control
 var _vertical_pill_label: Label
+var _v_live_dot: ColorRect
 var _vertical_cards: Dictionary = {}
+var _v_low_vb: VBoxContainer
 var _v_broadcast_card: PanelContainer
 var _v_leader_label: Label
 var _v_quote_label: Label
@@ -104,6 +106,8 @@ func _process(delta: float) -> void:
 	var live_alpha: float = 0.55 + 0.45 * sin(_pulse_time * 3.8)
 	if _live_dot != null:
 		_live_dot.modulate.a = live_alpha
+	if _v_live_dot != null:
+		_v_live_dot.modulate.a = live_alpha
 
 
 func set_modes(p_broadcast: bool, p_vertical: bool, p_auto_director: bool) -> void:
@@ -145,7 +149,7 @@ func update_state(
 	_status_pill_label.text = "LIVE   DAY %d · %02d:00   |   %s   |   %s" % [
 		day, hour, short_view, mode_tag,
 	]
-	_vertical_pill_label.text = "● LIVE   |   DAY %d · %02d:00   |   AI NATIONS 3D" % [day, hour]
+	_vertical_pill_label.text = "LIVE   |   DAY %d · %02d:00   |   AI NATIONS 3D" % [day, hour]
 
 	var planets: Dictionary = world.get("planets", {})
 	var agents: Dictionary = world.get("agents", {})
@@ -607,11 +611,21 @@ func _build_vertical_hud() -> void:
 	v_pill.add_theme_stylebox_override("panel", SciFiTheme.status_pill())
 	v_pill_center.add_child(v_pill)
 
+	var v_pill_hb := HBoxContainer.new()
+	v_pill_hb.add_theme_constant_override("separation", 8)
+	v_pill.add_child(v_pill_hb)
+
+	_v_live_dot = ColorRect.new()
+	_v_live_dot.custom_minimum_size = Vector2(9.0, 9.0)
+	_v_live_dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_v_live_dot.color = SciFiTheme.COLOR_CRISIS
+	v_pill_hb.add_child(_v_live_dot)
+
 	_vertical_pill_label = Label.new()
-	_vertical_pill_label.text = "● LIVE   |   DAY 1   |   AI NATIONS 3D"
+	_vertical_pill_label.text = "LIVE   |   DAY 1   |   AI NATIONS 3D"
 	_vertical_pill_label.add_theme_font_override("font", SciFiTheme.font_display_semi())
-	_vertical_pill_label.add_theme_font_size_override("font_size", 18)
-	v_pill.add_child(_vertical_pill_label)
+	_vertical_pill_label.add_theme_font_size_override("font_size", 15)
+	v_pill_hb.add_child(_vertical_pill_label)
 
 	var cards_hb := HBoxContainer.new()
 	cards_hb.add_theme_constant_override("separation", 10)
@@ -637,12 +651,12 @@ func _build_vertical_hud() -> void:
 		title.text = str(PLANET_SHORT[pid]).to_upper()
 		title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		title.add_theme_font_override("font", SciFiTheme.font_display_bold())
-		title.add_theme_font_size_override("font_size", 18)
-		title.add_theme_color_override("font_color", accent)
+		title.add_theme_font_size_override("font_size", 15)
+		title.add_theme_color_override("font_color", accent.lightened(0.22))
 		top_row.add_child(title)
 
 		var active_dot := ColorRect.new()
-		active_dot.custom_minimum_size = Vector2(10.0, 10.0)
+		active_dot.custom_minimum_size = Vector2(9.0, 9.0)
 		active_dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		active_dot.color = accent
 		active_dot.visible = false
@@ -651,31 +665,31 @@ func _build_vertical_hud() -> void:
 		var stats := Label.new()
 		stats.text = "1,000 cr · 72%"
 		stats.add_theme_font_override("font", SciFiTheme.font_mono())
-		stats.add_theme_font_size_override("font_size", 15)
+		stats.add_theme_font_size_override("font_size", 13)
 		cvb.add_child(stats)
 
 		_vertical_cards[pid] = {"panel": card, "dot": active_dot, "stats": stats}
 
-	# Lower-Middle: Leader Broadcast Card + Chat Poll Bar (leaving bottom ~15% clean for TikTok chat)
-	var low_vb := VBoxContainer.new()
-	low_vb.anchor_left = 0.0
-	low_vb.anchor_right = 1.0
-	low_vb.anchor_top = 1.0
-	low_vb.anchor_bottom = 1.0
-	low_vb.offset_left = 18.0
-	low_vb.offset_right = -52.0 # Inset for TikTok right-side icons
-	low_vb.offset_top = -440.0
-	low_vb.offset_bottom = -170.0 # Reserve bottom ~14% TikTok chat safe zone
-	low_vb.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	low_vb.add_theme_constant_override("separation", 12)
-	_vertical_frame.add_child(low_vb)
+	# Lower-Middle: Leader Broadcast Card + Chat Poll Bar (positioned proportionally above bottom safe zone)
+	_v_low_vb = VBoxContainer.new()
+	_v_low_vb.anchor_left = 0.0
+	_v_low_vb.anchor_right = 1.0
+	_v_low_vb.anchor_top = 1.0
+	_v_low_vb.anchor_bottom = 1.0
+	_v_low_vb.offset_left = 14.0
+	_v_low_vb.offset_right = -34.0
+	_v_low_vb.offset_top = -255.0
+	_v_low_vb.offset_bottom = -82.0
+	_v_low_vb.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_v_low_vb.add_theme_constant_override("separation", 8)
+	_vertical_frame.add_child(_v_low_vb)
 
 	_v_broadcast_card = PanelContainer.new()
 	_v_broadcast_card.add_theme_stylebox_override("panel", SciFiTheme.broadcast_card(SciFiTheme.COLOR_GEMINI))
-	low_vb.add_child(_v_broadcast_card)
+	_v_low_vb.add_child(_v_broadcast_card)
 
 	var vbc_vb := VBoxContainer.new()
-	vbc_vb.add_theme_constant_override("separation", 6)
+	vbc_vb.add_theme_constant_override("separation", 5)
 	_v_broadcast_card.add_child(vbc_vb)
 
 	var vbc_hdr := HBoxContainer.new()
@@ -685,12 +699,12 @@ func _build_vertical_hud() -> void:
 	_v_leader_label.text = "ARCHON GEMINI"
 	_v_leader_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_v_leader_label.add_theme_font_override("font", SciFiTheme.font_display_bold())
-	_v_leader_label.add_theme_font_size_override("font_size", 22)
-	_v_leader_label.add_theme_color_override("font_color", SciFiTheme.COLOR_GEMINI)
+	_v_leader_label.add_theme_font_size_override("font_size", 17)
+	_v_leader_label.add_theme_color_override("font_color", SciFiTheme.COLOR_GEMINI.lightened(0.2))
 	vbc_hdr.add_child(_v_leader_label)
 
 	_v_waveform = WaveformWidget.new()
-	_v_waveform.custom_minimum_size = Vector2(78.0, 28.0)
+	_v_waveform.custom_minimum_size = Vector2(64.0, 24.0)
 	vbc_hdr.add_child(_v_waveform)
 
 	_v_quote_label = Label.new()
@@ -698,27 +712,27 @@ func _build_vertical_hud() -> void:
 	_v_quote_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_v_quote_label.max_lines_visible = 3
 	_v_quote_label.add_theme_font_override("font", SciFiTheme.font_ui_medium())
-	_v_quote_label.add_theme_font_size_override("font_size", 20)
+	_v_quote_label.add_theme_font_size_override("font_size", 15)
 	vbc_vb.add_child(_v_quote_label)
 
 	# Chat Poll Preview Card (ready for Milestone 9 live chat voting)
 	var poll_card := PanelContainer.new()
-	poll_card.add_theme_stylebox_override("panel", SciFiTheme.glass_panel(SciFiTheme.BORDER_DEFAULT, 10, 14, 10))
-	low_vb.add_child(poll_card)
+	poll_card.add_theme_stylebox_override("panel", SciFiTheme.glass_panel(SciFiTheme.BORDER_DEFAULT, 10, 12, 8))
+	_v_low_vb.add_child(poll_card)
 
 	var poll_vb := VBoxContainer.new()
-	poll_vb.add_theme_constant_override("separation", 8)
+	poll_vb.add_theme_constant_override("separation", 6)
 	poll_card.add_child(poll_vb)
 
 	_v_poll_timer_label = Label.new()
 	_v_poll_timer_label.text = "CHAT POLL · LIVE VOTING PREVIEW"
 	_v_poll_timer_label.add_theme_font_override("font", SciFiTheme.font_display_semi())
-	_v_poll_timer_label.add_theme_font_size_override("font_size", 15)
+	_v_poll_timer_label.add_theme_font_size_override("font_size", 12)
 	_v_poll_timer_label.add_theme_color_override("font_color", SciFiTheme.TEXT_MUTED)
 	poll_vb.add_child(_v_poll_timer_label)
 
 	var poll_hb := HBoxContainer.new()
-	poll_hb.add_theme_constant_override("separation", 8)
+	poll_hb.add_theme_constant_override("separation", 6)
 	poll_vb.add_child(poll_hb)
 
 	var poll_opts := [
@@ -736,7 +750,7 @@ func _build_vertical_hud() -> void:
 		p_lbl.text = "%s %s" % [str(opt[0]), str(opt[1])]
 		p_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		p_lbl.add_theme_font_override("font", SciFiTheme.font_ui_semi())
-		p_lbl.add_theme_font_size_override("font_size", 14)
+		p_lbl.add_theme_font_size_override("font_size", 11)
 		p_box.add_child(p_lbl)
 		_v_poll_bars.append(p_lbl)
 
@@ -747,6 +761,10 @@ func _layout_vertical_frame() -> void:
 	var vp: Vector2 = get_viewport().get_visible_rect().size
 	if vp.y <= 1.0:
 		return
+	var safe_bottom: float = clampf(vp.y * 0.11, 68.0, 180.0)
+	if _v_low_vb != null:
+		_v_low_vb.offset_bottom = -safe_bottom
+		_v_low_vb.offset_top = -(safe_bottom + 210.0)
 	if vp.x <= vp.y * 0.65:
 		# Native portrait canvas (TikTok / mobile): fill 100% edge-to-edge
 		_make_full_rect(_vertical_frame)
