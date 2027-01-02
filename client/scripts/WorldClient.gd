@@ -24,6 +24,7 @@ var _body_nodes: Dictionary = {}
 var _orbit_rings: Dictionary = {}
 var _latest_world: Dictionary = {}
 var _latest_budget: Dictionary = {}
+var _latest_autonomy: Dictionary = {}
 var _active_view: String = "system"
 var _last_colony_signature: String = ""
 var _colony_avatars: Dictionary = {}
@@ -121,6 +122,11 @@ func _ready() -> void:
 		_auto_director = v
 		_director_timer = 0.0
 		_refresh_hud()
+	)
+	_hud.auto_sim_toggled.connect(func(enable: bool) -> void:
+		var path: String = "/api/autonomy/start" if enable else "/api/autonomy/stop"
+		var msg: String = "Starting autonomous broadcast loop..." if enable else "Pausing autonomous broadcast loop..."
+		_post_action(path, msg)
 	)
 
 	# Auto-detect portrait viewport for TikTok/mobile embeds
@@ -337,6 +343,11 @@ func _handle_message(raw: String) -> void:
 	_latest_world = msg.get("data", {})
 	if msg.has("budget") and typeof(msg["budget"]) == TYPE_DICTIONARY:
 		_latest_budget = msg["budget"]
+	if msg.has("autonomy") and typeof(msg["autonomy"]) == TYPE_DICTIONARY:
+		_latest_autonomy = msg["autonomy"]
+		_hud.set_auto_sim_running(bool(_latest_autonomy.get("running", false)))
+	if _latest_world.has("events") and typeof(_latest_world["events"]) == TYPE_ARRAY:
+		_hud.sync_backend_events(_latest_world["events"] as Array)
 
 	var spotlight_pid: String = _detect_world_events(_latest_world)
 	_sync_system_bodies(_latest_world)
@@ -434,6 +445,10 @@ func _refresh_hud() -> void:
 	if _active_view != "system" and BIOME_PRESETS.has(_active_view):
 		view_title = str(BIOME_PRESETS[_active_view]["title"])
 	var next_label: String = "AUTO-DIRECTOR ACTIVE" if _auto_director else "INTERACTIVE MODE"
+	if bool(_latest_autonomy.get("running", false)):
+		var next_pid: String = _short_planet(str(_latest_autonomy.get("next_planet_id", "planet_claude"))).to_upper()
+		var secs: int = int(_latest_autonomy.get("seconds_until_next", 0))
+		next_label = "NEXT AI TURN: %s IN %02d:%02d" % [next_pid, secs / 60, secs % 60]
 	_hud.update_state(_latest_world, _latest_budget, _active_view, view_title, next_label)
 
 

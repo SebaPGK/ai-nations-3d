@@ -34,6 +34,11 @@ class Settings(BaseSettings):
     leader_max_output_tokens: int = 4096
     idle_hibernate_minutes: int = 5
 
+    # Autonomous livestream scheduler (disabled by default for $0 idle safety)
+    autonomous_enabled: bool = False
+    autonomous_interval_seconds: int = 45
+    autonomous_step_hours: float = 4.0
+
     # Provider API keys (leave blank while llm_mode == "mock")
     gemini_api_key: str = ""
     anthropic_api_key: str = ""

@@ -25,6 +25,35 @@ class AgentRole(StrEnum):
     CITIZEN = "citizen"
 
 
+class EventTag(StrEnum):
+    CRISIS = "CRISIS"
+    BUILD = "BUILD"
+    MOON = "MOON"
+    TREATY = "TREATY"
+    SPEECH = "SPEECH"
+    EVENT = "EVENT"
+    SYSTEM = "SYSTEM"
+
+
+class WorldEvent(BaseModel):
+    id: str
+    day: int
+    hour: float
+    tag: EventTag
+    planet_id: str | None = None
+    headline: str
+    detail: str = ""
+
+
+class Treaty(BaseModel):
+    id: str
+    proposer_planet_id: str
+    target_planet_id: str
+    kind: str = "trade_pact"  # trade_pact | non_aggression | research_share
+    status: str = "active"  # active | broken
+    created_day: int = 1
+
+
 class Vec3(BaseModel):
     x: float = 0.0
     y: float = 0.0
@@ -94,6 +123,9 @@ class WorldState(BaseModel):
     planets: dict[str, Planet] = Field(default_factory=dict)
     moons: dict[str, Moon] = Field(default_factory=dict)
     agents: dict[str, Agent] = Field(default_factory=dict)
+    events: list[WorldEvent] = Field(default_factory=list)
+    treaties: list[Treaty] = Field(default_factory=list)
+    lab_journals: dict[str, str] = Field(default_factory=dict)
 
 
 class MemoryRecord(BaseModel):

@@ -46,6 +46,7 @@ markers = [
     "milestone2_task: Milestone 2 LangGraph hands-on exercises",
     "milestone3_task: Milestone 3 Eval-First hands-on exercises",
     "milestone4_task: Milestone 4 MCP Server hands-on exercises",
+    "milestone6_task: Milestone 6 Autonomous Simulation & Diplomacy exercises",
 ]
 
 [tool.ruff]

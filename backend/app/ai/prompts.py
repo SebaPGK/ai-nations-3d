@@ -22,6 +22,12 @@ def build_leader_observation(world: WorldState, planet_id: str, catalog: AssetCa
         for m in world.moons.values()
         if m.claimed_by_planet_id is None
     ]
+    active_treaties = [
+        f"{t.kind} ({t.proposer_planet_id} <-> {t.target_planet_id})"
+        for t in world.treaties
+        if t.status == "active" and planet_id in (t.proposer_planet_id, t.target_planet_id)
+    ]
+    journal = world.lab_journals.get(planet_id, "").strip()
 
     lines = [
         f"=== Colony Briefing: {planet.name} (Day {world.day}, {int(world.hour):02d}:00) ===",
@@ -38,9 +44,11 @@ def build_leader_observation(world: WorldState, planet_id: str, catalog: AssetCa
         ),
         f"Current Structures: {', '.join(existing_ids) or 'none'}",
         f"Unclaimed Moons: {', '.join(unclaimed_moons) or 'none'}",
-        "",
-        catalog.format_for_leader_prompt(),
+        f"Active Treaties: {', '.join(active_treaties) or 'none'}",
     ]
+    if journal:
+        lines.append(f"Persistent Strategy Journal:\n{journal}")
+    lines.extend(["", catalog.format_for_leader_prompt()])
     return "\n".join(lines)
 
 

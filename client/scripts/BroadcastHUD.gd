@@ -13,10 +13,12 @@ signal crisis_requested(crisis_type: String)
 signal broadcast_toggled(enabled: bool)
 signal vertical_toggled(enabled: bool)
 signal auto_director_toggled(enabled: bool)
+signal auto_sim_toggled(enabled: bool)
 
 var broadcast_mode: bool = false
 var vertical_mode: bool = false
 var auto_director_enabled: bool = false
+var auto_sim_running: bool = false
 var reasoning_open: bool = false
 
 # Landscape 16:9 widgets
@@ -54,6 +56,7 @@ var _reasoning_title: Label
 var _reasoning_body: Label
 var _feedback_label: Label
 var _btn_auto_cam: Button
+var _btn_auto_sim: Button
 var _btn_broadcast: Button
 var _btn_vertical: Button
 var _btn_mind: Button
@@ -132,6 +135,31 @@ func push_event(tag: String, headline: String) -> void:
 	if _feed_entries.size() > 5:
 		_feed_entries.resize(5)
 	_render_feed()
+
+
+func sync_backend_events(events: Array) -> void:
+	if events.is_empty():
+		return
+	var next_entries: Array[Dictionary] = []
+	var start_idx: int = maxi(0, events.size() - 5)
+	for i: int in range(events.size() - 1, start_idx - 1, -1):
+		var ev_var: Variant = events[i]
+		if typeof(ev_var) != TYPE_DICTIONARY:
+			continue
+		var ev: Dictionary = ev_var
+		next_entries.append({
+			"tag": str(ev.get("tag", "EVENT")).to_upper(),
+			"text": str(ev.get("headline", "")),
+		})
+	if not next_entries.is_empty():
+		_feed_entries = next_entries
+		_render_feed()
+
+
+func set_auto_sim_running(running: bool) -> void:
+	auto_sim_running = running
+	if _btn_auto_sim != null:
+		_btn_auto_sim.text = "Auto-Sim: ON" if auto_sim_running else "Auto-Sim: OFF"
 
 
 func update_state(
@@ -891,13 +919,21 @@ func _build_admin_overlay() -> void:
 	act_hb.add_child(_btn_mind)
 
 	_btn_auto_cam = Button.new()
-	_btn_auto_cam.text = "Auto-Cam: OFF"
+	_btn_auto_cam.text = "Auto: OFF"
 	_btn_auto_cam.pressed.connect(func() -> void:
 		auto_director_enabled = not auto_director_enabled
 		_apply_mode_visibility()
 		auto_director_toggled.emit(auto_director_enabled)
 	)
 	act_hb.add_child(_btn_auto_cam)
+
+	_btn_auto_sim = Button.new()
+	_btn_auto_sim.text = "Auto-Sim: OFF"
+	_btn_auto_sim.add_theme_stylebox_override("normal", SciFiTheme.sci_fi_button(false, false, SciFiTheme.COLOR_TREATY))
+	_btn_auto_sim.pressed.connect(func() -> void:
+		auto_sim_toggled.emit(not auto_sim_running)
+	)
+	act_hb.add_child(_btn_auto_sim)
 
 	_btn_broadcast = Button.new()
 	_btn_broadcast.text = "Broadcast [B]"

@@ -263,14 +263,49 @@ class LeaderTurnRunner:
                 planet.treasury -= spec.cost_credits
                 planet.ore_stock -= spec.cost_ore
                 planet.energy_stock -= spec.cost_energy
-                
+
                 pos = find_open_build_slot(planet)
-                building_id  = f"{planet.id}_{spec.id}_{len(planet.buildings) + 1}"
-                planet.buildings.append(BuildingInstance(id=building_id, catalog_id=spec.id, 
-                    planet_id=planet.id, position=pos, status="planned"))
-                
+                building_id = f"{planet.id}_{spec.id}_{len(planet.buildings) + 1}"
+                planet.buildings.append(
+                    BuildingInstance(
+                        id=building_id,
+                        catalog_id=spec.id,
+                        planet_id=planet.id,
+                        position=pos,
+                        status="planned",
+                    )
+                )
+
                 events.append(f"build_planned:{spec.id}@({pos.x},{pos.z})")
-        
+
+            # Milestone 6 hooks: structured live feed & persistent strategy journal
+            from app.engine.autonomy import (
+                record_world_event,
+                short_planet_name,
+                update_lab_journal,
+            )
+            from app.schemas import EventTag
+
+            pname = short_planet_name(planet.id)
+            if decision.build_order is not None:
+                spec = self.catalog.building_map()[decision.build_order.catalog_id]
+                record_world_event(
+                    self.world,
+                    tag=EventTag.BUILD,
+                    planet_id=planet.id,
+                    headline=f"{pname} ordered {spec.name}",
+                )
+            elif decision.public_speech:
+                record_world_event(
+                    self.world,
+                    tag=EventTag.SPEECH,
+                    planet_id=planet.id,
+                    headline=f"{pname}: {decision.public_speech[:64]}",
+                )
+
+            journal_note = decision.private_reasoning.split(".")[0][:180]
+            update_lab_journal(self.world, planet.id, journal_note)
+
         return {"applied_events": events}
             
 
