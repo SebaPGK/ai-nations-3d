@@ -38,9 +38,9 @@ def build_leader_observation(world: WorldState, planet_id: str, catalog: AssetCa
             f"ore_stock={planet.ore_stock}, energy_stock={planet.energy_stock}"
         ),
         (
-            f"Colonists ({len(citizens)}): avg_hunger={avg_hunger:.1f}, "
-            f"avg_energy={avg_energy:.1f}, avg_social={avg_social:.1f}, "
-            f"avg_approval={avg_approval:.1f}"
+            f"Colonists ({len(citizens)}, scale 0-100 where 100=best/full, 0=critical/starving): "
+            f"avg_hunger={avg_hunger:.1f}, avg_energy={avg_energy:.1f}, "
+            f"avg_social={avg_social:.1f}, avg_approval={avg_approval:.1f}"
         ),
         f"Current Structures: {', '.join(existing_ids) or 'none'}",
         f"Unclaimed Moons: {', '.join(unclaimed_moons) or 'none'}",
