@@ -108,6 +108,21 @@ sudo docker compose --env-file .env -f deploy/docker-compose.prod.yml ps
 
 Open `https://<SITE_ADDRESS>` in your browser — you should see the full 3D Solar System & Colony HUD streaming live over `wss://`!
 
+### 3d. Fast Subsequent Deploys (One Command, No Manual SSH)
+
+After initial provisioning, use `scripts/deploy.ps1` from your local repo root:
+
+```powershell
+# Re-export & upload only index.pck (~15s — ideal for Godot UI/GDScript tweaks)
+.\scripts\deploy.ps1 -FastPck
+
+# Pull latest main & rebuild/restart Docker containers on the VM (Python/Caddy tweaks)
+.\scripts\deploy.ps1 -Backend
+
+# Full deploy (WebGL export + upload + backend rebuild + live /health verification)
+.\scripts\deploy.ps1
+```
+
 ---
 
 ## Step 4 — Cost Safety Checklist (Defense in Depth)

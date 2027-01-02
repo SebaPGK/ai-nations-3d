@@ -18,9 +18,9 @@
 	handle {
 		root * /srv/web
 		file_server
-		@html path / /index.html
-		header @html Cache-Control "no-cache"
-		@assets path *.wasm *.pck
-		header @assets Cache-Control "public, max-age=604800"
+		@revalidate path / /index.html *.pck *.js
+		header @revalidate Cache-Control "no-cache"
+		@wasm path *.wasm
+		header @wasm Cache-Control "public, max-age=604800"
 	}
 }
